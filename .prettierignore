@@ -1,0 +1,10 @@
+dist
+dev-dist
+coverage
+node_modules
+reference
+package-lock.json
+CLAUDE.md
+MASTER_PROMPT.md
+README.md
+docs/QUESTIONS_FOR_MOHAMMED.md

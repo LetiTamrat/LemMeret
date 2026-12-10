@@ -1,0 +1,26 @@
+{
+  "sample": true,
+  "source": "Defaults from the prototype and the brief. To be confirmed by EIAR (lab rate, timad) and EABC (counter, stock).",
+  "counterName": { "value": "Sample counter", "sample": true },
+  "labEveryNth": {
+    "value": 5,
+    "description": "Send every Nth test to the EIAR laboratory.",
+    "sample": true
+  },
+  "labBelowPh": {
+    "value": 5.0,
+    "description": "Also send any sample below this pH to the laboratory.",
+    "sample": true
+  },
+  "timadToHa": {
+    "value": 0.25,
+    "description": "Approximate hectares per timad. To be confirmed locally.",
+    "sample": true
+  },
+  "bagRounding": {
+    "value": "nearest-min-1",
+    "description": "Fertiliser bags: round to the nearest bag, at least 1 bag when the rate is above zero.",
+    "sample": true
+  },
+  "defaultStock": { "value": { "lime": true, "nps": true, "urea": true }, "sample": true }
+}

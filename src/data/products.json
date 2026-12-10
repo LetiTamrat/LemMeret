@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "source": "SAMPLE catalogue from the prototype. Replace with the EABC blend catalogue, bag sizes and prices.",
+  "products": [
+    {
+      "id": "lime",
+      "names": { "en": "Agricultural lime", "am": "የእርሻ ኖራ", "om": "Nooraa" },
+      "unit": "quintal",
+      "packKg": 100,
+      "pricePerUnitBirr": 120,
+      "sample": true
+    },
+    {
+      "id": "nps",
+      "names": { "en": "NPS fertiliser", "am": "ኤን.ፒ.ኤስ ማዳበሪያ", "om": "Xaa'oo NPS" },
+      "unit": "bag",
+      "packKg": 50,
+      "pricePerUnitBirr": null,
+      "sample": true
+    },
+    {
+      "id": "urea",
+      "names": { "en": "Urea fertiliser", "am": "ዩሪያ ማዳበሪያ", "om": "Xaa'oo Yuuriyaa" },
+      "unit": "bag",
+      "packKg": 50,
+      "pricePerUnitBirr": null,
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "sample": true,
+  "source": "Equation: EIAR, Holetta Agricultural Research Center. Cut-off and lower limit: defaults from the brief, to be confirmed by Mohammed Yimam (EIAR).",
+  "equation": {
+    "description": "lime (quintals per hectare) = a x pH^2 + b x pH + c",
+    "a": 11.1,
+    "b": -133.2,
+    "c": 401.3,
+    "unit": "quintals per hectare",
+    "confirmed": true
+  },
+  "cutoffPh": {
+    "value": 5.5,
+    "description": "Lime only below this pH. At or above it: no lime.",
+    "confirmed": false
+  },
+  "lowerLimitPh": {
+    "value": 4.0,
+    "description": "Below this pH, calculate at this pH and refer the plot to the EIAR advisor.",
+    "confirmed": false
+  },
+  "alkalinePh": {
+    "value": 7.5,
+    "description": "At or above this pH: alkaline, no lime, refer to the development agent.",
+    "confirmed": true
+  },
+  "roundUpToQuintals": {
+    "value": 0.5,
+    "description": "Round lime for the plot up to the nearest step, in quintals.",
+    "confirmed": true
+  }
+}

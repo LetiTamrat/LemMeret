@@ -1,0 +1,31 @@
+{
+  "sample": true,
+  "source": "SAMPLE rates from the prototype, for the demo only. Replace with EIAR or HaFAS recommendations for the pilot woreda.",
+  "unit": "kg per hectare",
+  "crops": [
+    {
+      "id": "wheat",
+      "names": { "en": "Wheat", "am": "ስንዴ", "om": "Qamadii" },
+      "rates": { "nps": 100, "urea": 100 },
+      "sample": true
+    },
+    {
+      "id": "barley",
+      "names": { "en": "Barley", "am": "ገብስ", "om": "Garbuu" },
+      "rates": { "nps": 100, "urea": 50 },
+      "sample": true
+    },
+    {
+      "id": "teff",
+      "names": { "en": "Teff", "am": "ጤፍ", "om": "Xaafii" },
+      "rates": { "nps": 100, "urea": 50 },
+      "sample": true
+    },
+    {
+      "id": "faba",
+      "names": { "en": "Faba bean", "am": "ባቄላ", "om": "Baaqelaa" },
+      "rates": { "nps": 100, "urea": 0 },
+      "sample": true
+    }
+  ]
+}

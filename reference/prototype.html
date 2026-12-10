@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LemMeret Counter Prototype</title>
+<meta name="claude:search" content="A working prototype of a soil advice tool for cooperative input counters. A clerk enters a plot's pH reading, crop and size, and gets a lime and fertiliser recommendation with a picture advice card, then logs what the farmer bought. Includes a records list, a dashboard of tests, matched purchases and lime uptake, and editable settings. Earthy brown and green app styled like a phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, calm, trustworthy; a cooperative clerk's tool, not a gadget.
+   IDEA: a soil test kit and its printed result slip; the pH scale is the hero.
+   PICTURE: a live pH scale from red-acid to green-neutral with the plot's marker, and the advice card with bag counts.
+   COLOUR and TYPE: fertile soil brown, crop green, chalk-white lime, ochre accent; Manrope + Noto Sans Ethiopic.
+   LAYOUT: phone-width app column with bottom tabs; on wide screens the app sits beside a short explainer. */
+:root{color-scheme:light dark;--bg:light-dark(#efe9dc,#14110d);--card:light-dark(#fffdf8,#1f1a14);--ink:light-dark(#2a1d12,#f1e8d8);--mut:light-dark(#76665a,#a8998a);--soil:#5b3a21;--green:light-dark(#2f6b3a,#6fbf7d);--ochre:#c98a1b;--acid:#c2412d;--line:light-dark(#e2d8c6,#2e271f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,"Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.et{font-family:"Noto Sans Ethiopic",Manrope,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:clamp(20px,4vw,56px);max-width:1180px;margin:0 auto;padding:clamp(16px,4vw,48px) max(4vw,12px);align-items:start}
+.intro h1{font-size:clamp(34px,5vw,52px);color:var(--soil)}
+:root[data-theme=dark] .intro h1{color:#e6c39a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .intro h1{color:#e6c39a}}
+.intro p{max-width:56ch;font-size:17px}.intro .tag{display:inline-block;font-weight:700;color:var(--green);margin-bottom:10px}
+.intro ol{padding-left:20px;max-width:56ch}.intro li{margin:6px 0}
+.note{font-size:13px;color:var(--mut);border-left:4px solid var(--ochre);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.intro{order:2}}
+.app{background:var(--card);border-radius:28px;box-shadow:0 20px 60px rgb(60 40 20/.18),0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column;min-height:760px}
+.bar{background:var(--soil);color:#fbf3e4;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar b{font-size:20px;letter-spacing:.01em}.bar small{opacity:.8;font-size:13px}
+.view{padding:18px;flex:1}
+.view[hidden]{display:none}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card)}
+nav.tabs a{padding:10px 4px 12px;text-align:center;text-decoration:none;font-size:13px;font-weight:700;color:var(--mut);min-height:52px}
+nav.tabs a[aria-current=page]{color:var(--green);box-shadow:inset 0 3px 0 var(--green)}
+label.f{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=number],select{width:100%;min-height:46px;padding:8px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--green);color:#fff;font-weight:800;cursor:pointer;width:100%;margin-top:16px}
+:root[data-theme=dark] .btn{color:#10200f}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.err{color:var(--acid);font-size:14px;margin-top:6px;font-weight:600}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<div class="wrap">
+  <section class="intro">
+    <span class="tag">KAMA 2026 · Challenge EABC 02</span>
+    <h1>LemMeret: soil advice at the cooperative counter</h1>
+    <p>A farmer brings a soil sample. The counter clerk tests it with a handheld pH meter, and in under five minutes the farmer leaves with advice for their own plot: the right fertiliser, and lime if the soil is acidic.</p>
+    <ol>
+      <li><b>Test:</b> enter the pH reading, crop and plot size.</li>
+      <li><b>Advise:</b> lime from the EIAR lime requirement equation, used only below the pH cut-off, plus the fertiliser for the crop.</li>
+      <li><b>Sell:</b> only products in stock at this counter, on a picture card the farmer keeps.</li>
+      <li><b>Record:</b> what the farmer bought, and why not, for EABC's dashboard.</li>
+    </ol>
+    <p class="note">Working prototype. Fertiliser rates, prices, stock and kebele names are sample values for the demo, to be replaced with EIAR and HaFAS recommendations and EABC data in the pilot. The lime equation and pH cut-off come from EIAR and are editable in Settings. Records stay on this device only.</p>
+  </section>
+
+  <div class="app" aria-label="LemMeret counter app">
+    <div class="bar"><div><b>LemMeret</b><br><small class="et">ለም መሬት · counter tool</small></div><small id="counterName">Sample counter</small></div>
+
+<style>
+.scale{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#b8322a 0%,#d8622e 20%,#e2a23a 38%,#b9c04a 50%,#4f9a4f 62%,#3b7f8f 85%,#4b4f9c 100%);margin:28px 0 6px}
+.scale i{position:absolute;top:-10px;width:4px;height:38px;background:var(--ink);border-radius:2px;transform:translateX(-50%);transition:left .3s}
+.scale i::after{content:attr(data-v);position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-weight:800;font-size:14px;white-space:nowrap}
+.scale s{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.55}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+</style>
+    <section class="view" id="v-test">
+      <h2 style="font-size:22px">New soil test</h2>
+      <form id="testForm" novalidate>
+        <label class="f" for="farmer">Farmer name</label><input type="text" id="farmer" autocomplete="off" required>
+        <div class="row2">
+          <div><label class="f" for="phone">Phone (optional)</label><input type="tel" id="phone" inputmode="tel" autocomplete="off"></div>
+          <div><label class="f" for="kebele">Kebele</label><select id="kebele"></select></div>
+        </div>
+        <div class="row2">
+          <div><label class="f" for="crop">Crop</label><select id="crop"></select></div>
+          <div><label class="f" for="size">Plot size</label><div style="display:flex;gap:6px"><input type="number" id="size" min="0.05" step="0.05" value="1" inputmode="decimal" style="flex:1"><select id="unit" style="width:96px"><option value="timad">timad</option><option value="ha">ha</option></select></div></div>
+        </div>
+        <label class="f" for="ph">pH reading from the meter</label>
+        <input type="number" id="ph" min="3" max="10" step="0.1" inputmode="decimal" placeholder="e.g. 4.8" required>
+        <div class="scale" aria-hidden="true"><s id="cutMark"></s><i id="phMark" data-v="" style="left:-10%"></i></div>
+        <div class="ticks"><span>3 · very acidic</span><span>7 · neutral</span><span>10</span></div>
+        <p class="small" style="margin:8px 0 0">Calibrate the meter with buffer solutions at the start of each day.</p>
+        <div class="err" id="testErr" role="alert"></div>
+        <button class="btn" type="submit">Get advice</button>
+      </form>
+    </section>
+
+<style>
+.card{border:2px solid var(--soil);border-radius:18px;overflow:hidden;margin-top:12px}
+.card .hd{background:var(--soil);color:#fbf3e4;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.card .hd b{font-size:17px}
+.verdict{padding:12px 14px;font-weight:800;font-size:18px}
+.verdict.acid{color:var(--acid)}.verdict.ok{color:var(--green)}
+.items{display:grid;gap:10px;padding:0 14px 14px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--bg)}
+.item svg{width:64px;height:64px}
+.item h3{font-size:16px}.item .q{font-size:22px;font-weight:800}
+.item .lang{font-size:13px;color:var(--mut)}
+.oos{color:var(--acid);font-weight:700;font-size:13px}
+.lab{margin:0 14px 14px;padding:10px 12px;border-radius:12px;border:1.5px dashed var(--ochre);font-size:14px}
+.buy{margin-top:18px}.buy h3{font-size:18px;margin-bottom:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:42px;min-width:52px;border:0;background:transparent;font-weight:700;font-size:13px;cursor:pointer;padding:6px 8px}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+</style>
+    <section class="view" id="v-advice" hidden>
+      <div id="adviceBody"></div>
+    </section>
+
+<style>
+.rec{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.rec b{font-size:16px}.pill{font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;align-self:start;white-space:nowrap}
+.pill.acid{background:#f6dbd5;color:#8a2416}.pill.ok{background:#d9ecd9;color:#1f5128}.pill.m{background:#efe3c4;color:#6a4a0c}
+</style>
+    <section class="view" id="v-records" hidden>
+      <h2 style="font-size:22px">Today's records</h2>
+      <p class="small" id="recCount"></p>
+      <div id="recList"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn alt" id="loadSample" type="button">Load sample day</button><button class="btn alt" id="clearAll" type="button">Clear records</button></div>
+    </section>
+
+<style>
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kpi{background:var(--bg);border-radius:16px;padding:12px}
+.kpi .n{font-size:clamp(28px,8vw,36px);font-weight:800;line-height:1}
+.kpi .l{font-size:13px;color:var(--mut);margin-top:4px}
+.hb{margin-top:18px}.hb h3{font-size:16px;margin-bottom:8px}
+.hrow{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hrow .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.hrow .t i{display:block;height:100%;background:var(--green)}
+.hrow .v{text-align:right;font-weight:700}
+</style>
+    <section class="view" id="v-dash" hidden>
+      <h2 style="font-size:22px">EABC dashboard</h2>
+      <p class="small" id="dashNote"></p>
+      <div class="kpis" id="kpis"></div>
+      <div class="hb"><h3>Lime by kebele, in quintals</h3><p class="small" style="margin:0 0 6px"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--ochre)"></span> advised &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--green)"></span> bought</p><div id="byKebele"></div></div>
+      <div class="hb"><h3>Why lime was not bought</h3><div id="reasons"></div></div>
+    </section>
+
+    <section class="view" id="v-set" hidden>
+      <h2 style="font-size:22px">Settings</h2>
+      <p class="small">Agreed with the EIAR advisor and EABC before the pilot.</p>
+      <label class="f" for="sCut">Lime only below pH</label><input type="number" id="sCut" step="0.1" min="4.5" max="6.5">
+      <label class="f" for="sLow">Refer to advisor below pH (outside tested range)</label><input type="number" id="sLow" step="0.1" min="3" max="5">
+      <label class="f" for="sLimeP">Lime price per quintal (birr)</label><input type="number" id="sLimeP" step="10" min="0">
+      <label class="f" for="sLab">Send every Nth test to the laboratory</label><input type="number" id="sLab" step="1" min="1" max="50">
+      <label class="f">In stock at this counter</label><div id="stockList"></div>
+      <p class="small" style="margin-top:14px">Lime equation (EIAR, Holetta research): lime (quintals per hectare) = 11.1 × pH² − 133.2 × pH + 401.3. At pH 4.5 this gives 26.7 quintals, about 2.67 tonnes per hectare.</p>
+      <button class="btn alt" id="resetSet" type="button">Restore defaults</button>
+    </section>
+
+    <nav class="tabs" aria-label="App sections"><a href="#test" id="t-test">New test</a><a href="#records" id="t-records">Records</a><a href="#dash" id="t-dash">Dashboard</a><a href="#set" id="t-set">Settings</a></nav>
+  </div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEBELES = ["Kebele A", "Kebele B", "Kebele C", "Kebele D"];
+// Sample fertiliser rates (kg per hectare) for the demo only. Replace with EIAR/HaFAS rates for the pilot district.
+const CROPS = {wheat:{n:"Wheat",am:"ስንዴ",om:"Qamadii",nps:100,urea:100},barley:{n:"Barley",am:"ገብስ",om:"Garbuu",nps:100,urea:50},teff:{n:"Teff",am:"ጤፍ",om:"Xaafii",nps:100,urea:50},faba:{n:"Faba bean",am:"ባቄላ",om:"Baaqelaa",nps:100,urea:0}};
+const PRODUCTS = {lime:{n:"Agricultural lime",am:"የእርሻ ኖራ",om:"Nooraa",unit:"qt"},nps:{n:"NPS fertiliser",am:"ኤን.ፒ.ኤስ ማዳበሪያ",om:"Xaa'oo NPS",unit:"bag"},urea:{n:"Urea fertiliser",am:"ዩሪያ ማዳበሪያ",om:"Xaa'oo Yuuriyaa",unit:"bag"}};
+const DEF = {cut:5.5, low:4.0, limeP:120, lab:5, stock:{lime:true,nps:true,urea:true}};
+const KEY = "lemmeret-demo-v1";
+let S = {set: structuredClone(DEF), recs: []};
+try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && j.set && Array.isArray(j.recs)) S = j; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const TIMAD = 0.25; // approximate hectares per timad
+const r05 = x => Math.ceil(x * 2) / 2;
+
+// EIAR lime requirement equation, quintals per hectare, valid only below the cut-off.
+function limeQtPerHa(ph) { return 11.1 * ph * ph - 133.2 * ph + 401.3; }
+function advise(t) {
+  const st = S.set, ha = t.unit === "ha" ? t.size : t.size * TIMAD, c = CROPS[t.crop];
+  const out = { ha, items: [], status: "ok", notes: [] };
+  if (t.ph < st.cut) {
+    out.status = "acid";
+    const perHa = Math.max(0, limeQtPerHa(Math.max(t.ph, st.low)));
+    out.items.push({ k: "lime", qty: r05(perHa * ha), perHa: perHa });
+    if (t.ph < st.low) out.notes.push(`pH ${t.ph.toFixed(1)} is below the tested range of the equation. Rate shown is for pH ${st.low.toFixed(1)}; refer this plot to the EIAR advisor.`);
+  } else if (t.ph >= 7.5) { out.status = "alk"; out.notes.push("Alkaline soil: no lime. Refer to the development agent for advice."); }
+  if (c.nps) out.items.push({ k: "nps", qty: Math.max(1, Math.round(c.nps * ha / 50)) });
+  if (c.urea) out.items.push({ k: "urea", qty: Math.max(1, Math.round(c.urea * ha / 50)) });
+  out.lab = (S.recs.length + 1) % st.lab === 0 || t.ph < 5.0;
+  return out;
+}
+
+/* Icons */
+const icon = k => k === "lime"
+  ? `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18h36l4 36H10z" fill="#f4f1e8" stroke="#5b3a21" stroke-width="3"/><path d="M14 18c4-6 32-6 36 0" fill="#e9e2d0" stroke="#5b3a21" stroke-width="3"/><circle cx="25" cy="36" r="3" fill="#c9c1ad"/><circle cx="36" cy="42" r="3" fill="#c9c1ad"/><circle cx="40" cy="31" r="2" fill="#c9c1ad"/></svg>`
+  : `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="10" width="40" height="46" rx="6" fill="${k === "nps" ? "#2f6b3a" : "#c98a1b"}" stroke="#5b3a21" stroke-width="3"/><rect x="18" y="22" width="28" height="16" rx="3" fill="#fffdf8"/><text x="32" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#2a1d12" font-family="Manrope,sans-serif">${k === "nps" ? "NPS" : "UREA"}</text></svg>`;
+
+/* New test */
+$("kebele").innerHTML = KEBELES.map(k => `<option>${esc(k)}</option>`).join("");
+$("crop").innerHTML = Object.entries(CROPS).map(([k, c]) => `<option value="${k}">${esc(c.n)}</option>`).join("");
+const pct = ph => ((ph - 3) / 7 * 100);
+function markScale() {
+  const v = parseFloat($("ph").value), m = $("phMark");
+  if (isFinite(v) && v >= 3 && v <= 10) { m.style.left = pct(v) + "%"; m.dataset.v = "pH " + v.toFixed(1); } else { m.style.left = "-10%"; m.dataset.v = ""; }
+  $("cutMark").style.left = pct(S.set.cut) + "%";
+}
+$("ph").addEventListener("input", markScale);
+let current = null;
+$("testForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = { farmer: $("farmer").value.trim(), phone: $("phone").value.trim(), kebele: $("kebele").value, crop: $("crop").value, size: parseFloat($("size").value), unit: $("unit").value, ph: parseFloat($("ph").value) };
+  const errs = [];
+  if (!t.farmer) errs.push("Enter the farmer's name.");
+  if (!(t.size > 0 && t.size <= 50)) errs.push("Enter a plot size between 0.05 and 50.");
+  if (!(t.ph >= 3 && t.ph <= 10)) errs.push("Enter a pH reading between 3 and 10. If the meter shows something else, recalibrate and test again.");
+  $("testErr").textContent = errs.join(" ");
+  if (errs.length) return;
+  const a = advise(t);
+  current = { id: Date.now(), time: new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}), ...t, ha: a.ha, status: a.status, items: a.items, notes: a.notes, lab: a.lab, bought: {}, reason: "", saved: false };
+  renderAdvice(); location.hash = "#advice";
+});
+
+/* Advice and purchase */
+function renderAdvice() {
+  const r = current; if (!r) { $("adviceBody").innerHTML = '<p>No test yet. Start a new test.</p>'; return; }
+  const c = CROPS[r.crop];
+  const v = r.status === "acid" ? `<div class="verdict acid">Acidic soil, pH ${r.ph.toFixed(1)}: needs lime</div>`
+    : r.status === "alk" ? `<div class="verdict">Alkaline soil, pH ${r.ph.toFixed(1)}</div>` : `<div class="verdict ok">pH ${r.ph.toFixed(1)}: no lime needed</div>`;
+  const items = r.items.map(it => {
+    const p = PRODUCTS[it.k], inStock = S.set.stock[it.k];
+    const q = it.k === "lime" ? `${it.qty} quintals` : `${it.qty} bag${it.qty > 1 ? "s" : ""} (50 kg)`;
+    const extra = it.k === "lime" ? `<div class="small">${it.perHa.toFixed(1)} qt per hectare · about ${(it.qty * S.set.limeP).toLocaleString()} birr · spread and mix into the soil before planting</div>` : "";
+    return `<div class="item">${icon(it.k)}<div><h3>${esc(p.n)}</h3><div class="q">${q}</div><div class="lang et">${esc(p.am)} · ${esc(p.om)}</div>${extra}${inStock ? "" : '<div class="oos">Not in stock here. EABC has been notified.</div>'}</div></div>`;
+  }).join("");
+  const notes = r.notes.map(n => `<div class="lab">${esc(n)}</div>`).join("");
+  const lab = r.lab ? `<div class="lab"><b>Laboratory check:</b> keep half of this sample, label it <b>LM-${String(r.id).slice(-5)}</b> and send it to the EIAR laboratory for pH and exchangeable aluminium.</div>` : "";
+  const buy = r.items.map(it => `<div class="brow"><span>${esc(PRODUCTS[it.k].n)}</span><div class="seg" role="group" aria-label="${esc(PRODUCTS[it.k].n)} bought">${["full","part","none"].map(s => `<button type="button" data-k="${it.k}" data-s="${s}" aria-pressed="${r.bought[it.k] === s}">${s === "full" ? "All" : s === "part" ? "Some" : "None"}</button>`).join("")}</div></div>`).join("");
+  const hasLime = r.items.some(i => i.k === "lime");
+  $("adviceBody").innerHTML = `<h2 style="font-size:22px">Advice for ${esc(r.farmer)}</h2>
+    <p class="small">${esc(r.kebele)} · ${esc(c.n)} · ${r.size} ${r.unit} (${r.ha.toFixed(2)} ha) · ${esc(r.time)}</p>
+    <div class="card"><div class="hd"><b>LemMeret advice card</b><span class="et">${esc(c.am)} · ${esc(c.om)}</span></div>${v}<div class="items">${items}</div>${notes}${lab}</div>
+    <div class="buy"><h3>What did the farmer buy?</h3>${buy}
+      ${hasLime ? `<label class="f" for="reason">If lime was not fully bought, why?</label><select id="reason"><option value="">Choose a reason</option><option>Price</option><option>Out of stock</option><option>Transport</option><option>Doubts the result</option><option>Will buy later</option><option>Other</option></select>` : ""}
+      <div class="err" id="buyErr" role="alert"></div>
+      <button class="btn" type="button" id="saveRec">Save record</button><button class="btn alt" type="button" id="newTest">New test</button></div>`;
+  if (hasLime && r.reason) $("reason").value = r.reason;
+}
+$("adviceBody").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (b) { current.bought[b.dataset.k] = b.dataset.s; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if (e.target.id === "saveRec") {
+    const missing = current.items.filter(i => !current.bought[i.k]);
+    if (missing.length) { $("buyErr").textContent = "Mark what the farmer bought for every item."; return; }
+    const rs = $("reason"); current.reason = rs ? rs.value : "";
+    if (current.bought.lime && current.bought.lime !== "full" && !current.reason) { $("buyErr").textContent = "Choose why lime was not fully bought."; return; }
+    if (!current.saved) { current.saved = true; S.recs.unshift(current); } save();
+    $("buyErr").textContent = ""; e.target.textContent = "Saved ✓";
+  }
+  if (e.target.id === "newTest") { current = null; $("testForm").reset(); $("size").value = 1; markScale(); location.hash = "#test"; }
+});
+
+/* Records */
+const matched = r => r.items.every(i => r.bought[i.k] === "full");
+function renderRecords() {
+  $("recCount").textContent = S.recs.length ? `${S.recs.length} test${S.recs.length > 1 ? "s" : ""} saved on this device.` : "No records yet. Run a test, or load a sample day to see the dashboard.";
+  $("recList").innerHTML = S.recs.map(r => `<div class="rec"><div><b>${esc(r.farmer)}</b><div class="small">${esc(r.kebele)} · ${esc(CROPS[r.crop].n)} · pH ${r.ph.toFixed(1)} · ${esc(r.time)}${r.sample ? " · sample" : ""}</div></div><span class="pill ${matched(r) ? "ok" : "m"}">${matched(r) ? "Matched" : "Partly"}</span></div>`).join("");
+}
+$("clearAll").addEventListener("click", () => { S.recs = []; save(); renderRecords(); });
+$("loadSample").addEventListener("click", () => {
+  const names = ["Abebe K.","Chaltu G.","Tolera D.","Meseret A.","Gemechu B.","Almaz T.","Lemma F.","Hawi N.","Kebede M.","Sintayehu R.","Dinknesh O.","Fayisa H."];
+  const reasons = ["Price","Out of stock","Doubts the result","Transport","Will buy later"];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  names.forEach((n, i) => {
+    const t = { farmer: n, phone: "", kebele: KEBELES[i % 4], crop: ["wheat","barley","teff","wheat"][i % 4], size: [1,2,0.5,3,1.5,2][i % 6], unit: "timad", ph: Math.round((4.3 + rnd() * 2.2) * 10) / 10 };
+    const a = advise(t), bought = {};
+    a.items.forEach(it => { bought[it.k] = it.k === "lime" ? (rnd() < .6 ? "full" : rnd() < .5 ? "part" : "none") : (rnd() < .85 ? "full" : "part"); });
+    S.recs.push({ id: Date.now() + i, time: `${8 + Math.floor(i / 2)}:${i % 2 ? "30" : "05"}`, ...t, ha: a.ha, status: a.status, items: a.items, notes: a.notes, lab: a.lab, bought, reason: bought.lime && bought.lime !== "full" ? reasons[i % 5] : "", saved: true, sample: true });
+  });
+  save(); renderRecords();
+});
+
+/* Dashboard */
+function renderDash() {
+  const R = S.recs, n = R.length, acid = R.filter(r => r.status === "acid");
+  const limeOn = acid.filter(r => r.bought.lime === "full" || r.bought.lime === "part");
+  const m = R.filter(matched).length, lab = R.filter(r => r.lab).length;
+  const qAdv = acid.reduce((s, r) => s + (r.items.find(i => i.k === "lime")?.qty || 0), 0);
+  const qBuy = acid.reduce((s, r) => { const it = r.items.find(i => i.k === "lime"); const b = r.bought.lime; return s + (!it ? 0 : b === "full" ? it.qty : b === "part" ? it.qty / 2 : 0); }, 0);
+  const p = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+  $("dashNote").textContent = n ? `${n} tests${R.some(r => r.sample) ? ", including sample records" : ""}. Partly bought lime counts as half the advised amount.` : "No records yet. Load a sample day from Records.";
+  $("kpis").innerHTML = [[n, "plots tested"], [p(acid.length, n), "of plots acidic"], [p(m, n), "purchases matched advice"], [p(limeOn.length, acid.length), "acidic plots got lime"], [qAdv.toFixed(1), "quintals of lime advised"], [lab, "samples to the laboratory"]].map(([v, l]) => `<div class="kpi"><div class="n">${v}</div><div class="l">${l}</div></div>`).join("");
+  const byK = KEBELES.map(k => { const rs = acid.filter(r => r.kebele === k); const a = rs.reduce((s, r) => s + (r.items.find(i => i.k === "lime")?.qty || 0), 0); const b = rs.reduce((s, r) => { const it = r.items.find(i => i.k === "lime"); return s + (r.bought.lime === "full" ? it.qty : r.bought.lime === "part" ? it.qty / 2 : 0); }, 0); return { k, a, b }; });
+  const mx = Math.max(1, ...byK.map(x => x.a));
+  $("byKebele").innerHTML = byK.map(x => `<div class="hrow"><span>${esc(x.k)}</span><div class="t" title="advised"><i style="width:${x.a / mx * 100}%;background:var(--ochre)"></i></div><span class="v">${x.a.toFixed(1)}</span></div><div class="hrow"><span class="small">bought</span><div class="t"><i style="width:${x.b / mx * 100}%"></i></div><span class="v">${x.b.toFixed(1)}</span></div>`).join("");
+  const rc = {}; R.forEach(r => { if (r.reason) rc[r.reason] = (rc[r.reason] || 0) + 1; });
+  const rm = Math.max(1, ...Object.values(rc));
+  $("reasons").innerHTML = Object.keys(rc).length ? Object.entries(rc).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="hrow"><span>${esc(k)}</span><div class="t"><i style="width:${v / rm * 100}%;background:var(--acid)"></i></div><span class="v">${v}</span></div>`).join("") : '<p class="small">No reasons recorded yet.</p>';
+}
+
+/* Settings */
+function renderSet() {
+  const s = S.set; $("sCut").value = s.cut; $("sLow").value = s.low; $("sLimeP").value = s.limeP; $("sLab").value = s.lab;
+  $("stockList").innerHTML = Object.entries(PRODUCTS).map(([k, p]) => `<label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-stock="${k}" ${s.stock[k] ? "checked" : ""} style="width:22px;height:22px"> ${esc(p.n)}</label>`).join("");
+}
+["sCut","sLow","sLimeP","sLab"].forEach(id => $(id).addEventListener("change", () => {
+  const v = parseFloat($(id).value); if (!isFinite(v)) return;
+  ({sCut: () => S.set.cut = v, sLow: () => S.set.low = v, sLimeP: () => S.set.limeP = v, sLab: () => S.set.lab = Math.max(1, Math.round(v))})[id](); save(); markScale();
+}));
+$("stockList").addEventListener("change", e => { const k = e.target.dataset.stock; if (k) { S.set.stock[k] = e.target.checked; save(); } });
+$("resetSet").addEventListener("click", () => { S.set = structuredClone(DEF); save(); renderSet(); markScale(); });
+
+/* Routing */
+const VIEWS = { test: "v-test", advice: "v-advice", records: "v-records", dash: "v-dash", set: "v-set" };
+function route() {
+  let v = (location.hash || "#test").slice(1); if (!VIEWS[v]) v = "test";
+  Object.entries(VIEWS).forEach(([k, id]) => $(id).hidden = k !== v);
+  ["test","records","dash","set"].forEach(k => { const t = $("t-" + k); if (k === v || (v === "advice" && k === "test")) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current"); });
+  if (v === "advice") renderAdvice(); if (v === "records") renderRecords(); if (v === "dash") renderDash(); if (v === "set") renderSet();
+}
+window.addEventListener("hashchange", route);
+markScale(); route();
+}
+</script>
+</body>
+</html>

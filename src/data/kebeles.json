@@ -1,0 +1,13 @@
+{
+  "sample": true,
+  "source": "SAMPLE placeholder names. Replace with the kebele list for the pilot woreda from EIAR or EABC.",
+  "woredas": [
+    {
+      "name": "Welmera",
+      "role": "pilot",
+      "kebeles": ["Kebele A", "Kebele B", "Kebele C", "Kebele D"],
+      "sample": true
+    },
+    { "name": "Ejere", "role": "comparison", "kebeles": [], "sample": true }
+  ]
+}

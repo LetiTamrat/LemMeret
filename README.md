@@ -8,3 +8,4 @@ Soil advice at the cooperative counter. KAMA 2026, Challenge EABC 02.
 - `docs/QUESTIONS_FOR_MOHAMMED.md`: the data we need from EIAR to replace sample values.
 
 You need Node.js 20 or newer, Git, Claude Code, and a free Vercel account.
+# LemMeret

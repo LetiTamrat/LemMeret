@@ -4,6 +4,8 @@ import { isMatched } from "../engine";
 import { SampleTag } from "../components/SampleTag";
 import { useI18n } from "../i18n";
 import { fmtDate, fmtPh, fmtTime } from "../lib/format";
+import { downloadBlob } from "../lib/browser";
+import { csvFileName, recordsToCsv } from "../lib/csv";
 import { useApp } from "../store/AppState";
 import { ScreenTitle } from "./ScreenTitle";
 
@@ -11,6 +13,7 @@ export function Records() {
   const { t, name } = useI18n();
   const { records, loadSampleDay, clearRecords } = useApp();
   const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState("");
   const n = records.length;
 
   const run = async (f: () => Promise<void>) => {
@@ -20,6 +23,14 @@ export function Records() {
     } finally {
       setBusy(false);
     }
+  };
+
+  const exportCsv = () => {
+    downloadBlob(
+      new Blob([recordsToCsv(records)], { type: "text/csv;charset=utf-8" }),
+      csvFileName(),
+    );
+    setMsg(t("csvDone"));
   };
 
   const clear = () => {
@@ -60,6 +71,12 @@ export function Records() {
           );
         })}
       </ul>
+      <button className="btn" type="button" disabled={!n} onClick={exportCsv}>
+        {t("exportCsv")}
+      </button>
+      <p className="ok-msg" aria-live="polite">
+        {msg}
+      </p>
       <div className="btns2">
         <button
           className="btn alt"

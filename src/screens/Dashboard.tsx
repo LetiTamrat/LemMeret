@@ -1,10 +1,12 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { pilotKebeles } from "../data";
 import { computeDashboard } from "../engine";
 import { SampleTag } from "../components/SampleTag";
 import { useI18n } from "../i18n";
 import { fmtNum, fmtPct } from "../lib/format";
 import { REASON_KEY, isReason } from "../lib/reasons";
+import { copyText } from "../lib/browser";
+import { dashboardText } from "../lib/shareText";
 import { useApp } from "../store/AppState";
 import { ScreenTitle } from "./ScreenTitle";
 
@@ -36,7 +38,8 @@ function Bar({
 
 export function Dashboard() {
   const { t } = useI18n();
-  const { records } = useApp();
+  const { records, settings } = useApp();
+  const [msg, setMsg] = useState("");
   const d = useMemo(() => computeDashboard(records, pilotKebeles), [records]);
   const na = t("notAvailable");
 
@@ -51,6 +54,10 @@ export function Dashboard() {
   const maxQt = Math.max(1, ...d.byKebele.map((k) => k.advisedQt));
   const maxReason = Math.max(1, ...d.reasons.map((r) => r.count));
   const reasonLabel = (code: string) => (isReason(code) ? t(REASON_KEY[code]) : code);
+  const copySummary = async () => {
+    const ok = await copyText(dashboardText(d, t, settings.counterName));
+    setMsg(t(ok ? "summaryCopied" : "copyFailed"));
+  };
 
   return (
     <>
@@ -105,6 +112,12 @@ export function Dashboard() {
           <p className="small">{t("reasonsEmpty")}</p>
         )}
       </section>
+      <button className="btn" type="button" disabled={!d.tests} onClick={copySummary}>
+        {t("copySummary")}
+      </button>
+      <p className="ok-msg" aria-live="polite">
+        {msg}
+      </p>
     </>
   );
 }

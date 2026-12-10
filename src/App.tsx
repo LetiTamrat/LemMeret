@@ -15,9 +15,9 @@ import { AppStateProvider, useApp } from "./store/AppState";
 function Intro() {
   const { t } = useI18n();
   return (
-    <section className="intro">
+    <aside className="intro" aria-labelledby="intro-h">
       <span className="tag">{t("introTag")}</span>
-      <h1>{t("introTitle")}</h1>
+      <h1 id="intro-h">{t("introTitle")}</h1>
       <p>{t("introLead")}</p>
       <ol>
         <li>
@@ -34,7 +34,7 @@ function Intro() {
         </li>
       </ol>
       <p className="note">{t("introNote")}</p>
-    </section>
+    </aside>
   );
 }
 
@@ -120,14 +120,14 @@ function Shell() {
   return (
     <div className="wrap">
       <Intro />
-      <div className="app" aria-label={t("appName")}>
+      <div className="app">
         <TopBar route={route} />
-        {storageError && (
-          <p className="banner" role="alert">
-            Storage is not available in this browser. Records cannot be saved.
-          </p>
-        )}
         <main className="view">
+          {storageError && (
+            <p className="banner" role="alert">
+              {t("storageError")}
+            </p>
+          )}
           <Screens route={route} />
         </main>
         <Tabs route={route} />

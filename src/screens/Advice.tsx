@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { productById, type ProductId } from "../data";
 import { missingPurchases, needsReason, type Bought, type SoilRecord } from "../engine";
 import { useI18n } from "../i18n";
 import { REASONS, REASON_KEY } from "../lib/reasons";
 import { useApp } from "../store/AppState";
 import { AdviceCard } from "./AdviceCard";
+import { CardActions } from "./CardActions";
 import { ScreenTitle } from "./ScreenTitle";
 
 const CHOICES: { v: Bought; key: "boughtFull" | "boughtPart" | "boughtNone" }[] = [
@@ -33,6 +34,7 @@ export function Advice({
   const [err, setErr] = useState("");
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
+  const cardRef = useRef<HTMLElement>(null);
 
   if (!record) {
     return (
@@ -74,7 +76,8 @@ export function Advice({
   return (
     <>
       <ScreenTitle>{t("adviceFor", { farmer: record.farmer })}</ScreenTitle>
-      <AdviceCard r={record} />
+      <AdviceCard r={record} cardRef={cardRef} />
+      <CardActions record={record} cardRef={cardRef} />
       <section className="buy" aria-labelledby="buy-h">
         <h3 id="buy-h">{t("whatBought")}</h3>
         {record.advice.items.map((it) => {

@@ -1,9 +1,10 @@
+import type { Ref } from "react";
 import { cropById, productById, type Lang, type Names } from "../data";
 import { labCode, limeCostBirr, type AdviceItem, type SoilRecord } from "../engine";
 import { ProductIcon } from "../components/ProductIcon";
 import { SampleTag } from "../components/SampleTag";
 import { useI18n } from "../i18n";
-import { fmtNum, fmtPh, fmtQty, fmtTime } from "../lib/format";
+import { fmtDate, fmtNum, fmtPh, fmtQty, fmtTime } from "../lib/format";
 import { useApp } from "../store/AppState";
 
 const LANGS: Lang[] = ["en", "am", "om"];
@@ -16,7 +17,7 @@ function otherNames(n: Names, lang: Lang) {
 }
 
 /** The picture advice card the farmer keeps. */
-export function AdviceCard({ r }: { r: SoilRecord }) {
+export function AdviceCard({ r, cardRef }: { r: SoilRecord; cardRef?: Ref<HTMLElement> }) {
   const { t, lang, name } = useI18n();
   const { settings } = useApp();
   const crop = cropById(r.crop);
@@ -48,16 +49,18 @@ export function AdviceCard({ r }: { r: SoilRecord }) {
 
   return (
     <>
-      <p className="small" style={{ margin: "4px 0 0" }}>
-        {r.kebele} · {crop ? name(crop.names) : r.crop} · {fmtQty(r.size)}{" "}
-        {t(r.unit === "ha" ? "unitHa" : "unitTimad")} ({a.ha.toFixed(2)} ha) ·{" "}
-        {fmtTime(r.createdAt)}
-      </p>
-      <article className="card" aria-label={t("cardTitle")}>
+      <article className="card" aria-label={t("cardTitle")} ref={cardRef}>
         <div className="hd">
           <b>{t("cardTitle")}</b>
           {crop && <span className="et">{otherNames(crop.names, lang)}</span>}
         </div>
+        <p className="who">
+          <b>{r.farmer}</b>
+          <br />
+          {r.kebele} · {crop ? name(crop.names) : r.crop} · {fmtQty(r.size)}{" "}
+          {t(r.unit === "ha" ? "unitHa" : "unitTimad")} ({a.ha.toFixed(2)} ha) ·{" "}
+          {fmtDate(r.createdAt)} {fmtTime(r.createdAt)}
+        </p>
         {verdict}
         <div className="items">
           {a.items.map((it) => {

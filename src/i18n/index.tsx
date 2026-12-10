@@ -1,17 +1,24 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
 import type { Lang, Names } from "../data";
+import { am } from "./am";
 import { en, type StringKey, type Strings } from "./en";
+import { om } from "./om";
 
-const tables: Partial<Record<Lang, Partial<Strings>>> = { en };
+// eslint-disable-next-line react-refresh/only-export-components
+export const tables: Record<Lang, Strings> = { en, am, om };
+
+/** Language names, each written in its own language, for the switch. */
+// eslint-disable-next-line react-refresh/only-export-components
+export const LANG_NAMES: Record<Lang, string> = { en: "English", am: "አማርኛ", om: "Afaan Oromoo" };
 
 export type Vars = Record<string, string | number>;
 export type TFn = (key: StringKey, vars?: Vars) => string;
 
 // eslint-disable-next-line react-refresh/only-export-components
 export function makeT(lang: Lang): TFn {
-  const table = tables[lang] ?? {};
+  const table = tables[lang] ?? en;
   return (key, vars) => {
-    const s = table[key] ?? en[key];
+    const s = table[key] || en[key];
     return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : s;
   };
 }

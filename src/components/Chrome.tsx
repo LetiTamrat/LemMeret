@@ -2,6 +2,7 @@ import { defaults } from "../data";
 import { useI18n } from "../i18n";
 import { useApp } from "../store/AppState";
 import type { Route } from "../router";
+import { LangSwitch } from "./LangSwitch";
 import { SampleTag } from "./SampleTag";
 
 export function TopBar({ route }: { route: Route }) {
@@ -9,30 +10,28 @@ export function TopBar({ route }: { route: Route }) {
   const { settings } = useApp();
   const isSampleName = settings.counterName === defaults.counterName;
   return (
-    <header className="bar">
-      <div className="brand">
-        <b>{t("appName")}</b>
-        <br />
-        <small className="et">ለም መሬት · {t("appTagline")}</small>
+    <header className="top">
+      <div className="bar">
+        <div className="brand">
+          <b>{t("appName")}</b>
+          <br />
+          <small className="et">ለም መሬት · {t("appTagline")}</small>
+        </div>
+        <div className="right">
+          <small className="counter">
+            <span>{settings.counterName}</span>
+            {isSampleName && <SampleTag />}
+          </small>
+          <a
+            className="iconbtn"
+            href="#about"
+            aria-current={route.name === "about" ? "page" : undefined}
+          >
+            {t("about")}
+          </a>
+        </div>
       </div>
-      <div className="right">
-        <small>
-          {settings.counterName}
-          {isSampleName && (
-            <>
-              <br />
-              <SampleTag />
-            </>
-          )}
-        </small>
-        <a
-          className="iconbtn"
-          href="#about"
-          aria-current={route.name === "about" ? "page" : undefined}
-        >
-          {t("about")}
-        </a>
-      </div>
+      <LangSwitch />
     </header>
   );
 }

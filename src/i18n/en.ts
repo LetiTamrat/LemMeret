@@ -178,6 +178,31 @@ export const en = {
     "LemMeret stores only the farmer's name, an optional phone number, kebele, crop, plot size, pH, the advice and the purchase. No ID numbers. Records stay on this device and are not sent anywhere.",
   aboutProgramme: "Built for KAMA 2026, Challenge EABC 02: advice for every farmer's own soil.",
   version: "Version {v}",
+
+  // Language switch
+  language: "Language",
+
+  // Card actions
+  cardActions: "Advice card actions",
+  print: "Print",
+  shareText: "Share text",
+  shareImage: "Share picture",
+  copiedText: "Advice copied. Paste it into an SMS or message.",
+  imageSaved: "Picture saved to downloads.",
+  shareFailed: "Could not share. Try again.",
+  shareSample: "Sample values: fertiliser rates and prices are not yet confirmed by EIAR or EABC.",
+
+  // Export and summary
+  exportCsv: "Download CSV",
+  csvDone: "CSV file downloaded.",
+  copySummary: "Copy summary",
+  summaryCopied: "Summary copied. Paste it into a message or report.",
+  copyFailed: "Could not copy. Try again.",
+  summaryHeading: "LemMeret summary, {counter}, {date}",
+  summaryKebeleLine: "{kebele}: {advised} qt advised, {bought} qt bought",
+  summarySample: "Includes sample records.",
+
+  storageError: "Storage is not available in this browser. Records cannot be saved.",
 };
 
 export type StringKey = keyof typeof en;

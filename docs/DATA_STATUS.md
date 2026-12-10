@@ -3,7 +3,7 @@
 Which numbers in LemMeret are real, which are sample, and who will confirm them.
 All data lives in `src/data/`. Change the JSON there, not the code.
 
-Last updated: 10 December 2026 (Phase 1 setup).
+Last updated: 10 December 2026 (Phase 4).
 
 ## Status key
 
@@ -35,14 +35,14 @@ Whether the rate changes when lime is applied: unknown (Q8).
 
 ## Products and prices (`src/data/products.json`)
 
-| Value                                    | Current              | Status                         | Who confirms                         |
-| ---------------------------------------- | -------------------- | ------------------------------ | ------------------------------------ |
-| Products: lime, NPS, urea                | 3 products           | Sample                         | EABC blend catalogue                 |
-| Fertiliser bag size                      | 50 kg                | Confirmed (brief)              |                                      |
-| Lime sold per                            | quintal (100 kg)     | Confirmed (brief)              |                                      |
-| Lime price                               | 120 birr per quintal | Sample (brief range 80 to 170) | EABC, Mohammed Yimam (Q17)           |
-| NPS and urea prices                      | not set              | Unknown                        | EABC catalogue                       |
-| Product names in Amharic and Afaan Oromo | from prototype       | Needs native speaker review    | See `docs/TRANSLATIONS.md` (Phase 4) |
+| Value                                    | Current              | Status                         | Who confirms                                |
+| ---------------------------------------- | -------------------- | ------------------------------ | ------------------------------------------- |
+| Products: lime, NPS, urea                | 3 products           | Sample                         | EABC blend catalogue                        |
+| Fertiliser bag size                      | 50 kg                | Confirmed (brief)              |                                             |
+| Lime sold per                            | quintal (100 kg)     | Confirmed (brief)              |                                             |
+| Lime price                               | 120 birr per quintal | Sample (brief range 80 to 170) | EABC, Mohammed Yimam (Q17)                  |
+| NPS and urea prices                      | not set              | Unknown                        | EABC catalogue                              |
+| Product names in Amharic and Afaan Oromo | from prototype       | Needs native speaker review    | Native speakers, see `docs/TRANSLATIONS.md` |
 
 ## Kebeles (`src/data/kebeles.json`)
 
@@ -79,3 +79,7 @@ These are not agronomy, but they shape the dashboard. Confirm them with EABC.
 ## Demo records
 
 The "Load sample day" records are always sample data and are labelled as such in the app.
+
+## Translations
+
+All Amharic and Afaan Oromo interface text is a draft written for the demo. It needs review by native speakers before the pilot. The checklist is `docs/TRANSLATIONS.md`.

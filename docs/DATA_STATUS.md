@@ -71,6 +71,11 @@ These are not agronomy, but they shape the dashboard. Confirm them with EABC.
 - On the dashboard, lime marked **"Some"** counts as half the advised amount.
 - Reasons for not buying lime: Price, Out of stock, Transport, Doubts the result, Will buy later, Other.
 
+## Engine notes
+
+- The engine in `src/engine/` gives the same advice as the prototype for every pH from 3.0 to 10.0, every crop, both units and plot sizes from 0.05 to 50 (checked by `src/engine/parity.test.ts`).
+- One fix: the prototype rounded floating point noise up. For example, pH 5.0 on 7.5 ha needs exactly 96 qt (12.8 qt/ha), but the prototype showed 96.5. The engine shows 96. The equation, cut-off and rounding rule are unchanged.
+
 ## Demo records
 
 The "Load sample day" records are always sample data and are labelled as such in the app.

@@ -1,3 +1,4 @@
+import { CheckCircle, Copy } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import { pilotKebeles } from "../data";
 import { computeDashboard } from "../engine";
@@ -62,7 +63,7 @@ export function Dashboard() {
   return (
     <>
       <ScreenTitle>{t("dashTitle")}</ScreenTitle>
-      <p className="small">
+      <p className="subhead">
         {d.tests
           ? t(d.includesSample ? "dashNoteSample" : "dashNote", { n: d.tests })
           : t("dashEmpty")}{" "}
@@ -103,7 +104,7 @@ export function Dashboard() {
               label={reasonLabel(r.reason)}
               value={r.count}
               max={maxReason}
-              color="var(--acid)"
+              color="var(--bar-reason)"
               digits={0}
               wide
             />
@@ -113,9 +114,11 @@ export function Dashboard() {
         )}
       </section>
       <button className="btn" type="button" disabled={!d.tests} onClick={copySummary}>
+        <Copy size={18} aria-hidden="true" />
         {t("copySummary")}
       </button>
       <p className="ok-msg" aria-live="polite">
+        {msg && <CheckCircle size={16} weight="fill" aria-hidden="true" className="ico" />}
         {msg}
       </p>
     </>

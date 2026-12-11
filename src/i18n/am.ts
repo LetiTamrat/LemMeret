@@ -17,16 +17,15 @@ export const am: Strings = {
   loading: "በመጫን ላይ...",
 
   introTag: "KAMA 2026 · ፈተና EABC 02",
-  introTitle: "LemMeret: በህብረት ሥራ ማኅበር መሸጫ ላይ የአፈር ምክር",
-  introLead:
-    "አርሶ አደሩ የአፈር ናሙና ይዞ ይመጣል። የመሸጫው ሰራተኛ በእጅ በሚያዝ የpH መለኪያ ይመረምረዋል። አርሶ አደሩም ከአምስት ደቂቃ ባነሰ ጊዜ ለማሳው የሚሆን ምክር ይዞ ይሄዳል: ትክክለኛው ማዳበሪያ፣ አፈሩ አሲዳማ ከሆነ ደግሞ ኖራ።",
-  introStep1: "መመርመር:",
+  introTitle: "በህብረት ሥራ ማኅበር መሸጫ ላይ የአፈር ምክር",
+  introLead: "የpH ምርመራ፣ የEIAR የኖራ ቀመር እና ትክክለኛው ማዳበሪያ፣ አርሶ አደሩ በሚይዘው የስዕል ካርድ ላይ።",
+  introStep1: "መመርመር",
   introStep1Text: "የpH ንባቡን፣ ሰብሉን እና የማሳውን ስፋት ያስገቡ።",
-  introStep2: "መምከር:",
+  introStep2: "መምከር",
   introStep2Text: "ኖራ ከEIAR የኖራ ፍላጎት ቀመር፣ ከpH ወሰኑ በታች ብቻ፣ እንዲሁም ለሰብሉ የሚሆን ማዳበሪያ።",
-  introStep3: "መሸጥ:",
+  introStep3: "መሸጥ",
   introStep3Text: "በዚህ መሸጫ ያሉ ምርቶች፣ አርሶ አደሩ በሚይዘው የስዕል ካርድ ላይ።",
-  introStep4: "መመዝገብ:",
+  introStep4: "መመዝገብ",
   introStep4Text: "አርሶ አደሩ የገዛውን እና ያልገዛበትን ምክንያት፣ ለEABC ዳሽቦርድ።",
   introNote:
     "በሙከራ ላይ ያለ መተግበሪያ። የማዳበሪያ መጠኖች፣ ዋጋዎች፣ ክምችት እና የቀበሌ ስሞች ለማሳያ የተቀመጡ ናሙናዎች ናቸው። በሙከራው ወቅት በEIAR እና HaFAS ምክሮች እና በEABC መረጃ ይተካሉ። የኖራ ቀመሩ ከEIAR የተገኘ ነው። መዝገቦች በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ።",
@@ -188,4 +187,28 @@ export const am: Strings = {
   summarySample: "የናሙና መዝገቦችን ያካትታል።",
 
   storageError: "በዚህ ብራውዘር ማከማቻ አይገኝም። መዝገቦች ሊቀመጡ አይችሉም።",
+
+  // Pitch page and settings groups
+  ctaStart: "ምርመራ ጀምር",
+  ctaDash: "ዳሽቦርዱን እይ",
+  howTitle: "ከአፈር ናሙና እስከ ትክክለኛው ግብዓት",
+  traceTitle: "እያንዳንዱ ቁጥር ከምርምር የተገኘ ነው",
+  traceLead:
+    "LemMeret መጠኖችን ለመወሰን AI አይጠቀምም። ኖራ የሚሰላው ከሆለታ ምርምር በተገኘው የEIAR የኖራ ፍላጎት ቀመር ነው፤ ቀመሩ በተፈተነበት ክልል ብቻ ይሰራበታል።",
+  traceCut: "ኖራ ከpH {cut} በታች ብቻ",
+  traceCheck: "ማረጋገጫ: በpH 4.5 በሄክታር 26.7 ኩንታል",
+  traceRefer: "ከpH {low} በታች ማሳው ወደ EIAR አማካሪ ይላካል",
+  traceLab: "ከ{n} ናሙናዎች አንዱ በEIAR ላቦራቶሪ ይረጋገጣል",
+  counterTitle: "ለተጨናነቀ መሸጫ የተሰራ",
+  featOffline: "ያለ ኢንተርኔት ይሰራል",
+  featOfflineText: "በAndroid ስልክ ላይ ይጫናል፤ ኔትወርክ ባይኖርም መስራቱን ይቀጥላል።",
+  featLang: "ሶስት ቋንቋዎች",
+  featLangText: "እንግሊዝኛ፣ አማርኛ እና አፋን ኦሮሞ። በማንኛውም ጊዜ ይቀይሩ።",
+  featPrivacy: "መዝገቦች በስልኩ ላይ ይቆያሉ",
+  featPrivacyText: "ምንም ነገር ወደ ሌላ ቦታ አይላክም። EABC ሲፈልግ CSV ያውርዱ።",
+  featCard: "የስዕል ምክር ካርድ",
+  featCardText: "ያትሙት፣ ወይም በስዕል ወይም በጽሑፍ መልዕክት ያጋሩት።",
+  settingsGroupLime: "የኖራ ደንቦች",
+  settingsGroupCounter: "ይህ መሸጫ",
+  traceEqLabel: "የኖራ ፍላጎት፣ ኩንታል በሄክታር (EIAR፣ ሆለታ)",
 };

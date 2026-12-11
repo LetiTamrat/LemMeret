@@ -87,7 +87,8 @@ A **Progressive Web App** that installs on Android phones, works fully offline, 
 - **Export:** records as CSV download, and a "copy summary" button.
 - **Demo mode:** a "Load sample day" button that fills records labelled as sample, so the dashboard can be demoed.
 - **Accessibility:** 44 px tap targets, visible focus, works by keyboard, colour is never the only signal, text at least 14 px.
-- **Look:** follow the prototype: soil brown `#5b3a21`, crop green `#2f6b3a`, ochre `#c98a1b`, acid red `#c2412d`, warm paper background. Fonts: Manrope and Noto Sans Ethiopic (Google Fonts, with offline fallback).
+- **Look (updated 11 December 2026, decided by the team):** a full rebrand replaced the prototype's look. The design is calm and precise in the spirit of notion.com and stripe.com: neutral zinc surfaces, one green accent `#15803d`, status colours only for soil status and sample labels, Geist and Geist Mono with Noto Sans Ethiopic (all bundled, no Google Fonts), Phosphor icons. The tokens and shape rules are at the top of `src/styles.css`. The prototype still defines the behaviour and flow.
+- **No AI (decided by the team):** amounts come only from the EIAR equation and fixed rates. The pitch presents this as advice that traces back to research.
 
 ## Tests that must pass
 

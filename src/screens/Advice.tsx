@@ -1,3 +1,4 @@
+import { ArrowLeft, Check, CheckCircle, Plus, WarningCircle } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { productById, type ProductId } from "../data";
 import { missingPurchases, needsReason, type Bought, type SoilRecord } from "../engine";
@@ -85,7 +86,7 @@ export function Advice({
           return (
             <div className="brow" key={it.product}>
               <span>{pn}</span>
-              <div className="seg" role="group" aria-label={t("boughtGroup", { product: pn })}>
+              <div className="segment" role="group" aria-label={t("boughtGroup", { product: pn })}>
                 {CHOICES.map((c) => (
                   <button
                     key={c.v}
@@ -93,6 +94,9 @@ export function Advice({
                     aria-pressed={bought[it.product] === c.v}
                     onClick={() => mark(it.product, c.v)}
                   >
+                    {bought[it.product] === c.v && (
+                      <Check size={16} weight="bold" aria-hidden="true" className="ico" />
+                    )}
                     {t(c.key)}
                   </button>
                 ))}
@@ -101,7 +105,7 @@ export function Advice({
           );
         })}
         {showReason && (
-          <>
+          <div className="field">
             <label className="f" htmlFor="reason">
               {t("reasonLabel")}
             </label>
@@ -121,22 +125,33 @@ export function Advice({
                 </option>
               ))}
             </select>
-          </>
+          </div>
         )}
         <div className="err" role="alert">
+          {err && <WarningCircle size={16} weight="fill" aria-hidden="true" className="ico" />}
           {err}
         </div>
-        <div aria-live="polite">{savedNow && <p className="ok-msg">✓ {t("savedNote")}</p>}</div>
+        <div aria-live="polite">
+          {savedNow && (
+            <p className="ok-msg">
+              <CheckCircle size={16} weight="fill" aria-hidden="true" className="ico" />
+              {t("savedNote")}
+            </p>
+          )}
+        </div>
         <button className="btn" type="button" onClick={save} disabled={busy || savedNow}>
-          {savedNow ? `✓ ${t("saved")}` : isSaved ? t("saveChanges") : t("saveRecord")}
+          {savedNow && <Check size={18} weight="bold" aria-hidden="true" />}
+          {savedNow ? t("saved") : isSaved ? t("saveChanges") : t("saveRecord")}
         </button>
         {onNew && (
           <button className="btn alt" type="button" onClick={onNew}>
+            <Plus size={18} aria-hidden="true" />
             {t("newTest")}
           </button>
         )}
         {onBack && (
           <button className="btn alt" type="button" onClick={onBack}>
+            <ArrowLeft size={18} aria-hidden="true" />
             {t("backToRecords")}
           </button>
         )}

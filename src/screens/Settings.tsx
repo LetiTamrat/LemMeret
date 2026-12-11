@@ -1,3 +1,4 @@
+import { ArrowCounterClockwise, CheckCircle, WarningCircle } from "@phosphor-icons/react";
 import { useState } from "react";
 import { products, type ProductId } from "../data";
 import { SampleTag } from "../components/SampleTag";
@@ -43,7 +44,7 @@ function NumField({
   };
 
   return (
-    <>
+    <div className="field">
       <label className="f" htmlFor={`s-${k}`}>
         {t(label)} {tag === "sample" ? <SampleTag /> : <SampleTag label={t("toConfirm")} />}
       </label>
@@ -67,12 +68,18 @@ function NumField({
       <div aria-live="polite">
         {err && (
           <div className="err" id={`s-${k}-err`}>
+            <WarningCircle size={16} weight="fill" aria-hidden="true" className="ico" />
             {err}
           </div>
         )}
-        {ok && <div className="ok-msg">✓ {t("settingSaved")}</div>}
+        {ok && (
+          <div className="ok-msg">
+            <CheckCircle size={16} weight="fill" aria-hidden="true" className="ico" />
+            {t("settingSaved")}
+          </div>
+        )}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -91,46 +98,53 @@ export function Settings() {
   return (
     <>
       <ScreenTitle>{t("settingsTitle")}</ScreenTitle>
-      <p className="small">{t("settingsLead")}</p>
+      <p className="subhead">{t("settingsLead")}</p>
       {/* key forces the fields to re-read their values after Restore defaults */}
       <div key={version}>
-        <label className="f" htmlFor="s-counter">
-          {t("counterName")}
-        </label>
-        <input
-          type="text"
-          id="s-counter"
-          value={counter}
-          onChange={(e) => setCounter(e.target.value)}
-          onBlur={() => counter.trim() && void setOverride({ counterName: counter.trim() })}
-        />
-        <NumField k="cutoffPh" label="setCutoff" step={0.1} tag="confirm" />
-        <NumField k="lowerLimitPh" label="setLowerLimit" step={0.1} tag="confirm" />
-        <NumField k="limePriceBirr" label="setLimePrice" step={10} tag="sample" />
-        <NumField k="labEveryNth" label="setLabNth" step={1} tag="sample" />
-        <NumField k="timadToHa" label="setTimad" step={0.01} tag="confirm" />
-        <fieldset style={{ border: 0, padding: 0, margin: "12px 0 0" }}>
-          <legend className="f" style={{ fontWeight: 700, fontSize: 14, padding: 0 }}>
-            {t("inStock")} <SampleTag />
-          </legend>
-          {products.map((p) => (
-            <label className="check" key={p.id}>
-              <input
-                type="checkbox"
-                checked={settings.stock[p.id]}
-                onChange={(e) =>
-                  void setOverride({ stock: { [p.id as ProductId]: e.target.checked } })
-                }
-              />
-              {name(p.names)}
+        <section className="group" aria-labelledby="g-lime">
+          <h3 id="g-lime">{t("settingsGroupLime")}</h3>
+          <NumField k="cutoffPh" label="setCutoff" step={0.1} tag="confirm" />
+          <NumField k="lowerLimitPh" label="setLowerLimit" step={0.1} tag="confirm" />
+          <NumField k="timadToHa" label="setTimad" step={0.01} tag="confirm" />
+          <p className="eqnote">{t("equationNote")}</p>
+        </section>
+        <section className="group" aria-labelledby="g-counter">
+          <h3 id="g-counter">{t("settingsGroupCounter")}</h3>
+          <div className="field">
+            <label className="f" htmlFor="s-counter">
+              {t("counterName")}
             </label>
-          ))}
-        </fieldset>
+            <input
+              type="text"
+              id="s-counter"
+              value={counter}
+              onChange={(e) => setCounter(e.target.value)}
+              onBlur={() => counter.trim() && void setOverride({ counterName: counter.trim() })}
+            />
+          </div>
+          <NumField k="limePriceBirr" label="setLimePrice" step={10} tag="sample" />
+          <NumField k="labEveryNth" label="setLabNth" step={1} tag="sample" />
+          <fieldset>
+            <legend className="f">
+              {t("inStock")} <SampleTag />
+            </legend>
+            {products.map((p) => (
+              <label className="check" key={p.id}>
+                <input
+                  type="checkbox"
+                  checked={settings.stock[p.id]}
+                  onChange={(e) =>
+                    void setOverride({ stock: { [p.id as ProductId]: e.target.checked } })
+                  }
+                />
+                {name(p.names)}
+              </label>
+            ))}
+          </fieldset>
+        </section>
       </div>
-      <p className="small" style={{ marginTop: 14 }}>
-        {t("equationNote")}
-      </p>
       <button className="btn alt" type="button" onClick={restore}>
+        <ArrowCounterClockwise size={18} aria-hidden="true" />
         {t("restoreDefaults")}
       </button>
     </>

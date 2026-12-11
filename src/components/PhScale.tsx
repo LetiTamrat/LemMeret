@@ -1,6 +1,6 @@
 const pct = (ph: number) => ((ph - 3) / 7) * 100;
 
-/** The live pH scale from red acid to blue alkaline, with the reading and the lime cut-off. */
+/** The live pH scale from acid to alkaline, with the reading and the lime cut-off. */
 export function PhScale({ ph, cutoff }: { ph: number | null; cutoff: number }) {
   const show = ph != null && Number.isFinite(ph) && ph >= 3 && ph <= 10;
   return (

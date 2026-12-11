@@ -1,3 +1,4 @@
+import { CheckCircle, ImageSquare, Printer, ShareNetwork } from "@phosphor-icons/react";
 import { useState, type RefObject } from "react";
 import type { SoilRecord } from "../engine";
 import { useI18n } from "../i18n";
@@ -48,16 +49,20 @@ export function CardActions({
     <>
       <div className="cardactions" role="group" aria-label={t("cardActions")}>
         <button className="btn alt" type="button" onClick={() => window.print()}>
+          <Printer size={20} aria-hidden="true" />
           {t("print")}
         </button>
         <button className="btn alt" type="button" onClick={shareText}>
+          <ShareNetwork size={20} aria-hidden="true" />
           {t("shareText")}
         </button>
         <button className="btn alt" type="button" onClick={shareImage} disabled={busy}>
+          <ImageSquare size={20} aria-hidden="true" />
           {t("shareImage")}
         </button>
       </div>
       <p className="ok-msg" aria-live="polite">
+        {msg && <CheckCircle size={16} weight="fill" aria-hidden="true" className="ico" />}
         {msg}
       </p>
     </>

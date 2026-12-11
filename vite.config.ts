@@ -42,6 +42,8 @@ export default defineConfig({
       workbox: {
         // woff2 is enough: every phone browser that runs this app reads woff2.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        // Only the Latin and Ethiopic font files are needed. Other scripts and italics stay online only.
+        globIgnores: ["**/*cyrillic*", "**/*vietnamese*", "**/*greek*", "**/*-italic*"],
         navigateFallback: "/index.html",
         cleanupOutdatedCaches: true,
         clientsClaim: true,

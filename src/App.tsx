@@ -8,35 +8,10 @@ import { Advice } from "./screens/Advice";
 import { Dashboard } from "./screens/Dashboard";
 import { emptyForm, type FormState } from "./lib/form";
 import { NewTest } from "./screens/NewTest";
+import { Pitch } from "./screens/Pitch";
 import { Records } from "./screens/Records";
 import { Settings } from "./screens/Settings";
 import { AppStateProvider, useApp } from "./store/AppState";
-
-function Intro() {
-  const { t } = useI18n();
-  return (
-    <aside className="intro" aria-labelledby="intro-h">
-      <span className="tag">{t("introTag")}</span>
-      <h1 id="intro-h">{t("introTitle")}</h1>
-      <p>{t("introLead")}</p>
-      <ol>
-        <li>
-          <b>{t("introStep1")}</b> {t("introStep1Text")}
-        </li>
-        <li>
-          <b>{t("introStep2")}</b> {t("introStep2Text")}
-        </li>
-        <li>
-          <b>{t("introStep3")}</b> {t("introStep3Text")}
-        </li>
-        <li>
-          <b>{t("introStep4")}</b> {t("introStep4Text")}
-        </li>
-      </ol>
-      <p className="note">{t("introNote")}</p>
-    </aside>
-  );
-}
 
 function Screens({ route }: { route: Route }) {
   const { t } = useI18n();
@@ -118,8 +93,8 @@ function Shell() {
   }, [route, settings.lang]);
 
   return (
-    <div className="wrap">
-      <Intro />
+    <div className="page">
+      <Pitch />
       <div className="app">
         <TopBar route={route} />
         <main className="view">

@@ -40,7 +40,7 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 
 ## Interface text (`src/i18n`)
 
-162 strings.
+183 strings.
 
 | Key | English | Amharic | OK | Afaan Oromo | OK |
 | --- | --- | --- | --- | --- | --- |
@@ -56,16 +56,16 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 | `navLabel` | App sections | የመተግበሪያው ክፍሎች | [ ] | Kutaalee appii | [ ] |
 | `loading` | Loading... | በመጫን ላይ... | [ ] | Fe'aa jira... | [ ] |
 | `introTag` | KAMA 2026 · Challenge EABC 02 | KAMA 2026 · ፈተና EABC 02 | [ ] | KAMA 2026 · Qormaata EABC 02 | [ ] |
-| `introTitle` | LemMeret: soil advice at the cooperative counter | LemMeret: በህብረት ሥራ ማኅበር መሸጫ ላይ የአፈር ምክር | [ ] | LemMeret: gorsa biyyoo iddoo gurgurtaa waldaa hojii gamtaa irratti | [ ] |
-| `introLead` | A farmer brings a soil sample. The counter clerk tests it with a handheld pH meter, and in under five minutes the farmer leaves with advice for their own plot: the right fertiliser, and lime if the soil is acidic. | አርሶ አደሩ የአፈር ናሙና ይዞ ይመጣል። የመሸጫው ሰራተኛ በእጅ በሚያዝ የpH መለኪያ ይመረምረዋል። አርሶ አደሩም ከአምስት ደቂቃ ባነሰ ጊዜ ለማሳው የሚሆን ምክር ይዞ ይሄዳል: ትክክለኛው ማዳበሪያ፣ አፈሩ አሲዳማ ከሆነ ደግሞ ኖራ። | [ ] | Qonnaan bulaan fakkeenya biyyoo fida. Hojjetaan iddoo gurgurtaa safartuu pH harkatti qabamuun qorata. Qonnaan bulaanis daqiiqaa shan gadiitti gorsa lafa isaaf ta'u qabatee deema: xaa'oo sirrii, biyyoon asiidii yoo ta'e immoo nooraa. | [ ] |
-| `introStep1` | Test: | መመርመር: | [ ] | Qoruu: | [ ] |
-| `introStep1Text` | enter the pH reading, crop and plot size. | የpH ንባቡን፣ ሰብሉን እና የማሳውን ስፋት ያስገቡ። | [ ] | dubbisa pH, midhaan fi bal'ina lafaa galchi. | [ ] |
-| `introStep2` | Advise: | መምከር: | [ ] | Gorsuu: | [ ] |
-| `introStep2Text` | lime from the EIAR lime requirement equation, used only below the pH cut-off, plus the fertiliser for the crop. | ኖራ ከEIAR የኖራ ፍላጎት ቀመር፣ ከpH ወሰኑ በታች ብቻ፣ እንዲሁም ለሰብሉ የሚሆን ማዳበሪያ። | [ ] | nooraa foormulaa barbaachisummaa nooraa EIAR irraa, daangaa pH gadi qofa, akkasumas xaa'oo midhaanichaaf ta'u. | [ ] |
-| `introStep3` | Sell: | መሸጥ: | [ ] | Gurguruu: | [ ] |
-| `introStep3Text` | products in stock at this counter, on a picture card the farmer keeps. | በዚህ መሸጫ ያሉ ምርቶች፣ አርሶ አደሩ በሚይዘው የስዕል ካርድ ላይ። | [ ] | oomishaalee iddoo gurgurtaa kana jiran, kaardii fakkii qonnaan bulaan qabatu irratti. | [ ] |
-| `introStep4` | Record: | መመዝገብ: | [ ] | Galmeessuu: | [ ] |
-| `introStep4Text` | what the farmer bought, and why not, for EABC's dashboard. | አርሶ አደሩ የገዛውን እና ያልገዛበትን ምክንያት፣ ለEABC ዳሽቦርድ። | [ ] | qonnaan bulaan maal akka bite fi maaliif akka hin bitin, daashboordii EABC'f. | [ ] |
+| `introTitle` | Soil advice at the cooperative counter | በህብረት ሥራ ማኅበር መሸጫ ላይ የአፈር ምክር | [ ] | Gorsa biyyoo iddoo gurgurtaa waldaa hojii gamtaa irratti | [ ] |
+| `introLead` | A pH test, EIAR's lime equation and the right fertiliser, on a picture card the farmer keeps. | የpH ምርመራ፣ የEIAR የኖራ ቀመር እና ትክክለኛው ማዳበሪያ፣ አርሶ አደሩ በሚይዘው የስዕል ካርድ ላይ። | [ ] | Qorannoo pH, foormulaa nooraa EIAR fi xaa'oo sirrii, kaardii fakkii qonnaan bulaan qabatu irratti. | [ ] |
+| `introStep1` | Test | መመርመር | [ ] | Qoruu | [ ] |
+| `introStep1Text` | Enter the pH reading, crop and plot size. | የpH ንባቡን፣ ሰብሉን እና የማሳውን ስፋት ያስገቡ። | [ ] | Dubbisa pH, midhaan fi bal'ina lafaa galchi. | [ ] |
+| `introStep2` | Advise | መምከር | [ ] | Gorsuu | [ ] |
+| `introStep2Text` | Lime from the EIAR lime requirement equation, used only below the pH cut-off, plus the fertiliser for the crop. | ኖራ ከEIAR የኖራ ፍላጎት ቀመር፣ ከpH ወሰኑ በታች ብቻ፣ እንዲሁም ለሰብሉ የሚሆን ማዳበሪያ። | [ ] | Nooraa foormulaa barbaachisummaa nooraa EIAR irraa, daangaa pH gadi qofa, akkasumas xaa'oo midhaanichaaf ta'u. | [ ] |
+| `introStep3` | Sell | መሸጥ | [ ] | Gurguruu | [ ] |
+| `introStep3Text` | Products in stock at this counter, on a picture card the farmer keeps. | በዚህ መሸጫ ያሉ ምርቶች፣ አርሶ አደሩ በሚይዘው የስዕል ካርድ ላይ። | [ ] | Oomishaalee iddoo gurgurtaa kana jiran, kaardii fakkii qonnaan bulaan qabatu irratti. | [ ] |
+| `introStep4` | Record | መመዝገብ | [ ] | Galmeessuu | [ ] |
+| `introStep4Text` | What the farmer bought, and why not, for EABC's dashboard. | አርሶ አደሩ የገዛውን እና ያልገዛበትን ምክንያት፣ ለEABC ዳሽቦርድ። | [ ] | Qonnaan bulaan maal akka bite fi maaliif akka hin bitin, daashboordii EABC'f. | [ ] |
 | `introNote` | Working pilot app. Fertiliser rates, prices, stock and kebele names are sample values for the demo, to be replaced with EIAR and HaFAS recommendations and EABC data in the pilot. The lime equation comes from EIAR. Records stay on this device only. | በሙከራ ላይ ያለ መተግበሪያ። የማዳበሪያ መጠኖች፣ ዋጋዎች፣ ክምችት እና የቀበሌ ስሞች ለማሳያ የተቀመጡ ናሙናዎች ናቸው። በሙከራው ወቅት በEIAR እና HaFAS ምክሮች እና በEABC መረጃ ይተካሉ። የኖራ ቀመሩ ከEIAR የተገኘ ነው። መዝገቦች በዚህ መሣሪያ ላይ ብቻ ይቀመጣሉ። | [ ] | Appii yaalii irra jiru. Hammi xaa'oo, gatiin, kuusaan fi maqaan gandootaa fakkeenya agarsiisaaf. Yaalii keessatti gorsa EIAR fi HaFAS, akkasumas odeeffannoo EABC tiin bakka buufamu. Foormulaan nooraa EIAR irraa dhufe. Galmeen meeshaa kana irra qofa tura. | [ ] |
 | `newTestTitle` | New soil test | አዲስ የአፈር ምርመራ | [ ] | Qorannoo biyyoo haaraa | [ ] |
 | `farmerName` | Farmer name | የአርሶ አደሩ ስም | [ ] | Maqaa qonnaan bulaa | [ ] |
@@ -206,3 +206,24 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 | `summaryKebeleLine` | {kebele}: {advised} qt advised, {bought} qt bought | {kebele}: {advised} ኩንታል ተመክሯል፣ {bought} ኩንታል ተገዝቷል | [ ] | {kebele}: kuntaala {advised} gorfame, kuntaala {bought} bitame | [ ] |
 | `summarySample` | Includes sample records. | የናሙና መዝገቦችን ያካትታል። | [ ] | Galmee fakkeenyaa ni dabalata. | [ ] |
 | `storageError` | Storage is not available in this browser. Records cannot be saved. | በዚህ ብራውዘር ማከማቻ አይገኝም። መዝገቦች ሊቀመጡ አይችሉም። | [ ] | Biraawuzara kana keessatti kuusaan hin jiru. Galmeen olkaa'amuu hin danda'u. | [ ] |
+| `ctaStart` | Start a test | ምርመራ ጀምር | [ ] | Qorannoo jalqabi | [ ] |
+| `ctaDash` | See the dashboard | ዳሽቦርዱን እይ | [ ] | Daashboordii ilaali | [ ] |
+| `howTitle` | From soil sample to the right input | ከአፈር ናሙና እስከ ትክክለኛው ግብዓት | [ ] | Fakkeenya biyyoo irraa hanga galtee sirriitti | [ ] |
+| `traceTitle` | Every number traces back to research | እያንዳንዱ ቁጥር ከምርምር የተገኘ ነው | [ ] | Lakkoofsi hundi qorannoo irraa dhufa | [ ] |
+| `traceLead` | LemMeret uses no AI to set amounts. Lime comes from the EIAR lime requirement equation, from Holetta research, used only where it was tested. | LemMeret መጠኖችን ለመወሰን AI አይጠቀምም። ኖራ የሚሰላው ከሆለታ ምርምር በተገኘው የEIAR የኖራ ፍላጎት ቀመር ነው፤ ቀመሩ በተፈተነበት ክልል ብቻ ይሰራበታል። | [ ] | LemMeret hamma murteessuuf AI hin fayyadamu. Nooraan foormulaa barbaachisummaa nooraa EIAR, qorannoo Holotaa irraa, hangaa itti qorame keessatti qofa fayyadama. | [ ] |
+| `traceCut` | Lime only below pH {cut} | ኖራ ከpH {cut} በታች ብቻ | [ ] | Nooraa pH {cut} gadi qofa | [ ] |
+| `traceCheck` | Check value: pH 4.5 gives 26.7 quintals per hectare | ማረጋገጫ: በpH 4.5 በሄክታር 26.7 ኩንታል | [ ] | Mirkaneessa: pH 4.5 heektaara tokkoof kuntaala 26.7 kenna | [ ] |
+| `traceRefer` | Below pH {low}, the plot is referred to the EIAR advisor | ከpH {low} በታች ማሳው ወደ EIAR አማካሪ ይላካል | [ ] | pH {low} gadi, lafti gorsaa EIAR'tti ergama | [ ] |
+| `traceLab` | One in {n} samples is checked in the EIAR laboratory | ከ{n} ናሙናዎች አንዱ በEIAR ላቦራቶሪ ይረጋገጣል | [ ] | Fakkeenya {n} keessaa tokko laaboraatorii EIAR keessatti mirkanaa'a | [ ] |
+| `counterTitle` | Made for a busy counter | ለተጨናነቀ መሸጫ የተሰራ | [ ] | Iddoo gurgurtaa hojiin baay'atuuf kan hojjetame | [ ] |
+| `featOffline` | Works offline | ያለ ኢንተርኔት ይሰራል | [ ] | Interneetii malee hojjeta | [ ] |
+| `featOfflineText` | Installs on an Android phone and keeps working with no network. | በAndroid ስልክ ላይ ይጫናል፤ ኔትወርክ ባይኖርም መስራቱን ይቀጥላል። | [ ] | Bilbila Android irratti fe'ama, neetworkii malees hojjechuu itti fufa. | [ ] |
+| `featLang` | Three languages | ሶስት ቋንቋዎች | [ ] | Afaanota sadii | [ ] |
+| `featLangText` | English, Amharic and Afaan Oromo. Switch at any time. | እንግሊዝኛ፣ አማርኛ እና አፋን ኦሮሞ። በማንኛውም ጊዜ ይቀይሩ። | [ ] | Ingiliffaa, Amaariffaa fi Afaan Oromoo. Yeroo kamiyyuu jijjiiri. | [ ] |
+| `featPrivacy` | Records stay on the phone | መዝገቦች በስልኩ ላይ ይቆያሉ | [ ] | Galmeen bilbila irra tura | [ ] |
+| `featPrivacyText` | Nothing is sent anywhere. Export a CSV when EABC needs it. | ምንም ነገር ወደ ሌላ ቦታ አይላክም። EABC ሲፈልግ CSV ያውርዱ። | [ ] | Wanti tokkollee bakka biraatti hin ergamu. Yeroo EABC barbaadu CSV buusi. | [ ] |
+| `featCard` | Picture advice card | የስዕል ምክር ካርድ | [ ] | Kaardii gorsa fakkii | [ ] |
+| `featCardText` | Print it, or share it as a picture or a text message. | ያትሙት፣ ወይም በስዕል ወይም በጽሑፍ መልዕክት ያጋሩት። | [ ] | Maxxansi, ykn fakkii ykn ergaa barreeffamaatiin qoodi. | [ ] |
+| `settingsGroupLime` | Lime rules | የኖራ ደንቦች | [ ] | Seerota nooraa | [ ] |
+| `settingsGroupCounter` | This counter | ይህ መሸጫ | [ ] | Iddoo gurgurtaa kana | [ ] |
+| `traceEqLabel` | Lime requirement, quintals per hectare (EIAR, Holetta) | የኖራ ፍላጎት፣ ኩንታል በሄክታር (EIAR፣ ሆለታ) | [ ] | Barbaachisummaa nooraa, kuntaala heektaara tokkoof (EIAR, Holotaa) | [ ] |

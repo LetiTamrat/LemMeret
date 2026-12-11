@@ -17,19 +17,19 @@ export const om: Strings = {
   loading: "Fe'aa jira...",
 
   introTag: "KAMA 2026 · Qormaata EABC 02",
-  introTitle: "LemMeret: gorsa biyyoo iddoo gurgurtaa waldaa hojii gamtaa irratti",
+  introTitle: "Gorsa biyyoo iddoo gurgurtaa waldaa hojii gamtaa irratti",
   introLead:
-    "Qonnaan bulaan fakkeenya biyyoo fida. Hojjetaan iddoo gurgurtaa safartuu pH harkatti qabamuun qorata. Qonnaan bulaanis daqiiqaa shan gadiitti gorsa lafa isaaf ta'u qabatee deema: xaa'oo sirrii, biyyoon asiidii yoo ta'e immoo nooraa.",
-  introStep1: "Qoruu:",
-  introStep1Text: "dubbisa pH, midhaan fi bal'ina lafaa galchi.",
-  introStep2: "Gorsuu:",
+    "Qorannoo pH, foormulaa nooraa EIAR fi xaa'oo sirrii, kaardii fakkii qonnaan bulaan qabatu irratti.",
+  introStep1: "Qoruu",
+  introStep1Text: "Dubbisa pH, midhaan fi bal'ina lafaa galchi.",
+  introStep2: "Gorsuu",
   introStep2Text:
-    "nooraa foormulaa barbaachisummaa nooraa EIAR irraa, daangaa pH gadi qofa, akkasumas xaa'oo midhaanichaaf ta'u.",
-  introStep3: "Gurguruu:",
+    "Nooraa foormulaa barbaachisummaa nooraa EIAR irraa, daangaa pH gadi qofa, akkasumas xaa'oo midhaanichaaf ta'u.",
+  introStep3: "Gurguruu",
   introStep3Text:
-    "oomishaalee iddoo gurgurtaa kana jiran, kaardii fakkii qonnaan bulaan qabatu irratti.",
-  introStep4: "Galmeessuu:",
-  introStep4Text: "qonnaan bulaan maal akka bite fi maaliif akka hin bitin, daashboordii EABC'f.",
+    "Oomishaalee iddoo gurgurtaa kana jiran, kaardii fakkii qonnaan bulaan qabatu irratti.",
+  introStep4: "Galmeessuu",
+  introStep4Text: "Qonnaan bulaan maal akka bite fi maaliif akka hin bitin, daashboordii EABC'f.",
   introNote:
     "Appii yaalii irra jiru. Hammi xaa'oo, gatiin, kuusaan fi maqaan gandootaa fakkeenya agarsiisaaf. Yaalii keessatti gorsa EIAR fi HaFAS, akkasumas odeeffannoo EABC tiin bakka buufamu. Foormulaan nooraa EIAR irraa dhufe. Galmeen meeshaa kana irra qofa tura.",
 
@@ -197,4 +197,28 @@ export const om: Strings = {
   summarySample: "Galmee fakkeenyaa ni dabalata.",
 
   storageError: "Biraawuzara kana keessatti kuusaan hin jiru. Galmeen olkaa'amuu hin danda'u.",
+
+  // Pitch page and settings groups
+  ctaStart: "Qorannoo jalqabi",
+  ctaDash: "Daashboordii ilaali",
+  howTitle: "Fakkeenya biyyoo irraa hanga galtee sirriitti",
+  traceTitle: "Lakkoofsi hundi qorannoo irraa dhufa",
+  traceLead:
+    "LemMeret hamma murteessuuf AI hin fayyadamu. Nooraan foormulaa barbaachisummaa nooraa EIAR, qorannoo Holotaa irraa, hangaa itti qorame keessatti qofa fayyadama.",
+  traceCut: "Nooraa pH {cut} gadi qofa",
+  traceCheck: "Mirkaneessa: pH 4.5 heektaara tokkoof kuntaala 26.7 kenna",
+  traceRefer: "pH {low} gadi, lafti gorsaa EIAR'tti ergama",
+  traceLab: "Fakkeenya {n} keessaa tokko laaboraatorii EIAR keessatti mirkanaa'a",
+  counterTitle: "Iddoo gurgurtaa hojiin baay'atuuf kan hojjetame",
+  featOffline: "Interneetii malee hojjeta",
+  featOfflineText: "Bilbila Android irratti fe'ama, neetworkii malees hojjechuu itti fufa.",
+  featLang: "Afaanota sadii",
+  featLangText: "Ingiliffaa, Amaariffaa fi Afaan Oromoo. Yeroo kamiyyuu jijjiiri.",
+  featPrivacy: "Galmeen bilbila irra tura",
+  featPrivacyText: "Wanti tokkollee bakka biraatti hin ergamu. Yeroo EABC barbaadu CSV buusi.",
+  featCard: "Kaardii gorsa fakkii",
+  featCardText: "Maxxansi, ykn fakkii ykn ergaa barreeffamaatiin qoodi.",
+  settingsGroupLime: "Seerota nooraa",
+  settingsGroupCounter: "Iddoo gurgurtaa kana",
+  traceEqLabel: "Barbaachisummaa nooraa, kuntaala heektaara tokkoof (EIAR, Holotaa)",
 };

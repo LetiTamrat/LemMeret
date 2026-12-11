@@ -1,3 +1,4 @@
+import { ArrowRight, WarningCircle } from "@phosphor-icons/react";
 import { useState, type FormEvent } from "react";
 import { crops, pilotKebeles } from "../data";
 import { num, type FormState } from "../lib/form";
@@ -49,29 +50,38 @@ export function NewTest({
   };
   const phValue = num(form.ph);
 
+  const errLine = (k: TestError) =>
+    errs.includes(k) ? (
+      <div className="err" id={`${k}-err`}>
+        <WarningCircle size={16} weight="fill" aria-hidden="true" className="ico" />
+        {msg[k]}
+      </div>
+    ) : null;
+  const invalid = (k: TestError) => ({
+    "aria-invalid": errs.includes(k) || undefined,
+    "aria-describedby": errs.includes(k) ? `${k}-err` : undefined,
+  });
+
   return (
     <>
       <ScreenTitle>{t("newTestTitle")}</ScreenTitle>
       <form onSubmit={submit} noValidate>
-        <label className="f" htmlFor="farmer">
-          {t("farmerName")}
-        </label>
-        <input
-          type="text"
-          id="farmer"
-          autoComplete="off"
-          required
-          value={form.farmer}
-          onChange={(e) => set("farmer", e.target.value)}
-          aria-invalid={errs.includes("farmer") || undefined}
-          aria-describedby={errs.includes("farmer") ? "farmer-err" : undefined}
-        />
-        {errs.includes("farmer") && (
-          <div className="err" id="farmer-err">
-            {msg.farmer}
-          </div>
-        )}
-        <div className="row2">
+        <div className="field">
+          <label className="f" htmlFor="farmer">
+            {t("farmerName")}
+          </label>
+          <input
+            type="text"
+            id="farmer"
+            autoComplete="off"
+            required
+            value={form.farmer}
+            onChange={(e) => set("farmer", e.target.value)}
+            {...invalid("farmer")}
+          />
+          {errLine("farmer")}
+        </div>
+        <div className="row2 field">
           <div>
             <label className="f" htmlFor="phone">
               {t("phoneOptional")}
@@ -96,7 +106,7 @@ export function NewTest({
             </select>
           </div>
         </div>
-        <div className="row2">
+        <div className="row2 field">
           <div>
             <label className="f" htmlFor="crop">
               {t("crop")}
@@ -123,8 +133,7 @@ export function NewTest({
                 inputMode="decimal"
                 value={form.size}
                 onChange={(e) => set("size", e.target.value)}
-                aria-invalid={errs.includes("size") || undefined}
-                aria-describedby={errs.includes("size") ? "size-err" : undefined}
+                {...invalid("size")}
               />
               <select
                 aria-label={t("plotUnit")}
@@ -137,44 +146,41 @@ export function NewTest({
             </div>
           </div>
         </div>
-        {errs.includes("size") && (
-          <div className="err" id="size-err">
-            {msg.size}
-          </div>
-        )}
-        <label className="f" htmlFor="ph">
-          {t("phReading")}
-        </label>
-        <input
-          type="number"
-          id="ph"
-          min="3"
-          max="10"
-          step="0.1"
-          inputMode="decimal"
-          placeholder={t("phPlaceholder")}
-          required
-          value={form.ph}
-          onChange={(e) => set("ph", e.target.value)}
-          aria-invalid={errs.includes("ph") || undefined}
-          aria-describedby={errs.includes("ph") ? "ph-err" : "ph-help"}
-        />
-        {errs.includes("ph") && (
-          <div className="err" id="ph-err">
-            {msg.ph}
-          </div>
-        )}
-        <PhScale ph={Number.isFinite(phValue) ? phValue : null} cutoff={settings.cutoffPh} />
-        <div className="ticks" aria-hidden="true">
-          <span>{t("scaleVeryAcid")}</span>
-          <span>{t("scaleNeutral")}</span>
-          <span>10</span>
+        {errLine("size")}
+        <div className="field">
+          <label className="f" htmlFor="ph">
+            {t("phReading")}
+          </label>
+          <input
+            type="number"
+            id="ph"
+            min="3"
+            max="10"
+            step="0.1"
+            inputMode="decimal"
+            placeholder={t("phPlaceholder")}
+            required
+            value={form.ph}
+            onChange={(e) => set("ph", e.target.value)}
+            aria-invalid={errs.includes("ph") || undefined}
+            aria-describedby={errs.includes("ph") ? "ph-err ph-help" : "ph-help"}
+          />
+          {errLine("ph")}
         </div>
-        <p className="small" id="ph-help" style={{ margin: "8px 0 0" }}>
+        <div className="scale-wrap">
+          <PhScale ph={Number.isFinite(phValue) ? phValue : null} cutoff={settings.cutoffPh} />
+          <div className="ticks" aria-hidden="true">
+            <span>{t("scaleVeryAcid")}</span>
+            <span>{t("scaleNeutral")}</span>
+            <span>10</span>
+          </div>
+        </div>
+        <p className="small" id="ph-help" style={{ marginTop: 10 }}>
           {t("scaleCutoff", { cut: settings.cutoffPh.toFixed(1) })}. {t("calibrate")}
         </p>
-        <button className="btn" type="submit">
+        <button className="btn" type="submit" style={{ marginTop: 20 }}>
           {t("getAdvice")}
+          <ArrowRight size={18} aria-hidden="true" />
         </button>
       </form>
     </>

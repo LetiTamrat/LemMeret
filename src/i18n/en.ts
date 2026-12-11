@@ -17,18 +17,18 @@ export const en = {
 
   // Intro beside the app on wide screens
   introTag: "KAMA 2026 · Challenge EABC 02",
-  introTitle: "LemMeret: soil advice at the cooperative counter",
+  introTitle: "Soil advice at the cooperative counter",
   introLead:
-    "A farmer brings a soil sample. The counter clerk tests it with a handheld pH meter, and in under five minutes the farmer leaves with advice for their own plot: the right fertiliser, and lime if the soil is acidic.",
-  introStep1: "Test:",
-  introStep1Text: "enter the pH reading, crop and plot size.",
-  introStep2: "Advise:",
+    "A pH test, EIAR's lime equation and the right fertiliser, on a picture card the farmer keeps.",
+  introStep1: "Test",
+  introStep1Text: "Enter the pH reading, crop and plot size.",
+  introStep2: "Advise",
   introStep2Text:
-    "lime from the EIAR lime requirement equation, used only below the pH cut-off, plus the fertiliser for the crop.",
-  introStep3: "Sell:",
-  introStep3Text: "products in stock at this counter, on a picture card the farmer keeps.",
-  introStep4: "Record:",
-  introStep4Text: "what the farmer bought, and why not, for EABC's dashboard.",
+    "Lime from the EIAR lime requirement equation, used only below the pH cut-off, plus the fertiliser for the crop.",
+  introStep3: "Sell",
+  introStep3Text: "Products in stock at this counter, on a picture card the farmer keeps.",
+  introStep4: "Record",
+  introStep4Text: "What the farmer bought, and why not, for EABC's dashboard.",
   introNote:
     "Working pilot app. Fertiliser rates, prices, stock and kebele names are sample values for the demo, to be replaced with EIAR and HaFAS recommendations and EABC data in the pilot. The lime equation comes from EIAR. Records stay on this device only.",
 
@@ -203,6 +203,30 @@ export const en = {
   summarySample: "Includes sample records.",
 
   storageError: "Storage is not available in this browser. Records cannot be saved.",
+
+  // Pitch page and settings groups
+  ctaStart: "Start a test",
+  ctaDash: "See the dashboard",
+  howTitle: "From soil sample to the right input",
+  traceTitle: "Every number traces back to research",
+  traceLead:
+    "LemMeret uses no AI to set amounts. Lime comes from the EIAR lime requirement equation, from Holetta research, used only where it was tested.",
+  traceCut: "Lime only below pH {cut}",
+  traceCheck: "Check value: pH 4.5 gives 26.7 quintals per hectare",
+  traceRefer: "Below pH {low}, the plot is referred to the EIAR advisor",
+  traceLab: "One in {n} samples is checked in the EIAR laboratory",
+  counterTitle: "Made for a busy counter",
+  featOffline: "Works offline",
+  featOfflineText: "Installs on an Android phone and keeps working with no network.",
+  featLang: "Three languages",
+  featLangText: "English, Amharic and Afaan Oromo. Switch at any time.",
+  featPrivacy: "Records stay on the phone",
+  featPrivacyText: "Nothing is sent anywhere. Export a CSV when EABC needs it.",
+  featCard: "Picture advice card",
+  featCardText: "Print it, or share it as a picture or a text message.",
+  settingsGroupLime: "Lime rules",
+  settingsGroupCounter: "This counter",
+  traceEqLabel: "Lime requirement, quintals per hectare (EIAR, Holetta)",
 };
 
 export type StringKey = keyof typeof en;

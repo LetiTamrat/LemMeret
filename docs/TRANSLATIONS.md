@@ -40,7 +40,7 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 
 ## Interface text (`src/i18n`)
 
-195 strings.
+220 strings.
 
 | Key | English | Amharic | OK | Afaan Oromo | OK |
 | --- | --- | --- | --- | --- | --- |
@@ -239,3 +239,28 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 | `posterLab` | Lab sample {code} | የላቦራቶሪ ናሙና {code} | [ ] | Fakkeenya laaboraatorii {code} | [ ] |
 | `posterCutoff` | Lime below {cut} | ኖራ ከ{cut} በታች | [ ] | Nooraa {cut} gadi | [ ] |
 | `posterLimeLabel` | Lime | ኖራ | [ ] | Nooraa | [ ] |
+| `printTitle` | Soil advice card | የአፈር ምክር ካርድ | [ ] | Kaardii gorsa biyyoo | [ ] |
+| `printRecordId` | Record {id} | መዝገብ {id} | [ ] | Galmee {id} | [ ] |
+| `printFarmer` | Farmer | አርሶ አደር | [ ] | Qonnaan bulaa | [ ] |
+| `printPhone` | Phone | ስልክ | [ ] | Bilbila | [ ] |
+| `printDate` | Date | ቀን | [ ] | Guyyaa | [ ] |
+| `printCounter` | Counter | መሸጫ | [ ] | Iddoo gurgurtaa | [ ] |
+| `printResult` | Soil test result | የአፈር ምርመራ ውጤት | [ ] | Bu'aa qorannoo biyyoo | [ ] |
+| `printReading` | pH reading | የpH ንባብ | [ ] | Dubbisa pH | [ ] |
+| `printAdvice` | What to buy | የሚገዙ ምርቶች | [ ] | Waan bitamu | [ ] |
+| `colProduct` | Product | ምርት | [ ] | Oomisha | [ ] |
+| `colAmount` | For this plot | ለዚህ ማሳ | [ ] | Lafa kanaaf | [ ] |
+| `colRate` | Rate per hectare | በሄክታር መጠን | [ ] | Heektaara tokkoof | [ ] |
+| `colCost` | Estimated cost | የተገመተ ዋጋ | [ ] | Gatii tilmaamame | [ ] |
+| `colStock` | In stock | ክምችት አለ | [ ] | Kuusaa keessa jira | [ ] |
+| `yes` | Yes | አዎ | [ ] | Eeyyee | [ ] |
+| `no` | No | የለም | [ ] | Lakki | [ ] |
+| `printHowTitle` | How to apply lime | ኖራ እንዴት እንደሚጨመር | [ ] | Nooraa akkamitti itti fayyadamu | [ ] |
+| `printPurchase` | Purchase record | የግዢ መዝገብ | [ ] | Galmee bittaa | [ ] |
+| `printTick` | Tick one for each product. | ለእያንዳንዱ ምርት አንዱን ምልክት ያድርጉ። | [ ] | Oomisha hundaaf tokko mallatteessi. | [ ] |
+| `printReason` | If lime was not fully bought, why? | ኖራ ሙሉ በሙሉ ካልተገዛ፣ ለምን? | [ ] | Nooraan guutummaatti yoo hin bitamne, maaliif? | [ ] |
+| `printSignature` | Clerk signature | የሰራተኛው ፊርማ | [ ] | Mallattoo hojjetaa | [ ] |
+| `printLabTitle` | Laboratory sample label | የላቦራቶሪ ናሙና መለያ | [ ] | Mallattoo fakkeenya laaboraatorii | [ ] |
+| `printLabCut` | Cut along the dashed line and stick this label on the sample bag. | በነጠብጣብ መስመሩ ቆርጠው ይህን መለያ በናሙናው ከረጢት ላይ ይለጥፉ። | [ ] | Sarara tuqaa irraa muriitii mallattoo kana korojoo fakkeenyaa irratti maxxansi. | [ ] |
+| `printEquation` | Lime rate from the EIAR lime requirement equation (Holetta research), used only below pH {cut}. | የኖራ መጠን የተሰላው ከEIAR የኖራ ፍላጎት ቀመር (የሆለታ ምርምር) ሲሆን ከpH {cut} በታች ብቻ ይሰራበታል። | [ ] | Hammi nooraa foormulaa barbaachisummaa nooraa EIAR (qorannoo Holotaa) irraa, pH {cut} gadi qofa. | [ ] |
+| `printBirr` | {n} birr | {n} ብር | [ ] | qarshii {n} | [ ] |

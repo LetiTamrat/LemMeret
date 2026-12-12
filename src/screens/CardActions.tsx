@@ -6,6 +6,7 @@ import { SharePoster } from "../components/SharePoster";
 import { useI18n } from "../i18n";
 import { shareOrCopy, shareOrDownloadImage } from "../lib/browser";
 import { posterFontCSS } from "../lib/posterFonts";
+import { pdfTitle } from "../lib/printModel";
 import { adviceText } from "../lib/shareText";
 
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
@@ -20,6 +21,18 @@ export function CardActions({ record }: { record: SoilRecord }) {
   const [busy, setBusy] = useState(false);
   const [poster, setPoster] = useState(false);
   const posterRef = useRef<HTMLDivElement>(null);
+
+  // The page title becomes the file name when the clerk chooses "Save as PDF".
+  const print = () => {
+    const old = document.title;
+    document.title = pdfTitle(record);
+    const restore = () => {
+      document.title = old;
+      window.removeEventListener("afterprint", restore);
+    };
+    window.addEventListener("afterprint", restore);
+    window.print();
+  };
 
   const shareText = async () => {
     setMsg("");
@@ -57,7 +70,7 @@ export function CardActions({ record }: { record: SoilRecord }) {
   return (
     <>
       <div className="cardactions" role="group" aria-label={t("cardActions")}>
-        <button className="btn alt" type="button" onClick={() => window.print()}>
+        <button className="btn alt" type="button" onClick={print}>
           <Printer size={20} aria-hidden="true" />
           {t("print")}
         </button>

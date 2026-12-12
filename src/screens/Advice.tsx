@@ -7,6 +7,7 @@ import { REASONS, REASON_KEY } from "../lib/reasons";
 import { useApp } from "../store/AppState";
 import { AdviceCard } from "./AdviceCard";
 import { CardActions } from "./CardActions";
+import { PrintCard } from "../components/PrintCard";
 import { ScreenTitle } from "./ScreenTitle";
 
 const CHOICES: { v: Bought; key: "boughtFull" | "boughtPart" | "boughtNone" }[] = [
@@ -78,6 +79,7 @@ export function Advice({
       <ScreenTitle>{t("adviceFor", { farmer: record.farmer })}</ScreenTitle>
       <AdviceCard r={record} />
       <CardActions record={record} />
+      <PrintCard r={record} bought={bought} reason={showReason ? reason : ""} />
       <section className="buy" aria-labelledby="buy-h">
         <h3 id="buy-h">{t("whatBought")}</h3>
         {record.advice.items.map((it) => {

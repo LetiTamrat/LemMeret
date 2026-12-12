@@ -1286,6 +1286,11 @@ input[aria-invalid="true"] {
   margin-top: 8px;
 }
 
+/* ---------- Printed advice card (A4, also "Save as PDF") ----------
+   Hidden on screen. Uses the LemMeret palette in fixed light values so it prints the same on any phone. */
+.printcard {
+  display: none;
+}
 @media print {
   :root {
     --bg: #fff;
@@ -1313,7 +1318,8 @@ input[aria-invalid="true"] {
     color-scheme: light;
   }
   @page {
-    margin: 10mm;
+    size: A4 portrait;
+    margin: 10mm 12mm;
   }
   * {
     -webkit-print-color-adjust: exact;
@@ -1321,15 +1327,14 @@ input[aria-invalid="true"] {
   }
   body {
     background: #fff;
+    font-size: 10pt;
+    line-height: 1.4;
   }
   .pitch,
   .top,
   nav.tabs,
-  .banner,
-  .view > h2,
-  .cardactions,
-  .ok-msg,
-  .buy {
+  .poster-stage,
+  .view > *:not(.printcard) {
     display: none !important;
   }
   .page {
@@ -1345,16 +1350,333 @@ input[aria-invalid="true"] {
     box-shadow: none;
     border-radius: 0;
     min-height: 0;
+    overflow: visible;
   }
   .view {
     padding: 0;
   }
-  .card {
-    max-width: 130mm;
-    margin: 0;
-    box-shadow: none;
-    break-inside: avoid;
+  .printcard {
+    display: block;
+    color: var(--ink);
   }
+}
+.pc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2.5px solid var(--accent);
+}
+.pc-brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pc-brand b {
+  display: block;
+  font-size: 16pt;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.pc-brand span:not(.pc-mark) {
+  font-size: 11pt;
+  color: var(--mut);
+}
+.pc-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fafafa;
+  display: inline-grid;
+  place-items: center;
+}
+.pc-meta {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  text-align: right;
+}
+.pc-meta dt,
+.pc-dl dt,
+.pc-label dt {
+  font-size: 8.5pt;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pc-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+.pc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.pc-box-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  break-inside: avoid;
+}
+.pc-box-panel h2,
+.pc-h {
+  font-size: 10pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.pc-h {
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+.pc-dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  align-items: baseline;
+}
+.pc-dl dd {
+  margin: 0;
+}
+.pc-sub {
+  color: var(--mut);
+  font-size: 9pt;
+  display: block;
+}
+.pc-dl .pc-sub {
+  display: inline;
+}
+.pc-result.acid {
+  background: var(--danger-soft);
+  border-color: var(--danger-line);
+}
+.pc-result.ok {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+}
+.pc-result.alk {
+  background: var(--info-soft);
+  border-color: var(--info-line);
+}
+.pc-ph {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pc-ph span {
+  color: var(--mut);
+}
+.pc-ph b {
+  font-size: 30pt;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.pc-status {
+  display: inline-block;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.pc-result.acid .pc-status {
+  color: var(--danger);
+}
+.pc-result.ok .pc-status {
+  color: var(--accent);
+}
+.pc-result.alk .pc-status {
+  color: var(--info);
+}
+.pc-scale {
+  margin-top: 22px;
+}
+.pc-scale .scale i::after {
+  display: none;
+}
+.pc-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5pt;
+  color: var(--mut);
+  margin-top: 6px;
+}
+.pc-alert {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--warn-line);
+  background: var(--warn-soft);
+  font-weight: 500;
+}
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.pc-table th {
+  white-space: nowrap;
+  text-align: left;
+  font-size: 8.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mut);
+  padding: 6px 8px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.pc-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.pc-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pc-prod {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pc-prod .ptile {
+  width: 32px;
+  height: 32px;
+  font-size: 8pt;
+  border-radius: 6px;
+}
+.pc-amount {
+  font-size: 13pt;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pc-tag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 7.5pt;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-line);
+}
+.pc-how {
+  margin: 0;
+}
+.pc-how::first-letter {
+  text-transform: uppercase;
+}
+.pc-hint {
+  margin: -4px 0 6px;
+  color: var(--mut);
+  font-size: 9pt;
+}
+.pc-ticks-table td {
+  padding: 4px 8px;
+}
+.pc-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pc-box {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  display: inline-block;
+  position: relative;
+}
+.pc-box.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pc-box.on::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 3px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.pc-reason {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: baseline;
+}
+.pc-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.pc-sign {
+  display: grid;
+  grid-template-columns: auto 1fr auto 120px;
+  gap: 10px;
+  align-items: end;
+  margin-top: 16px;
+  color: var(--mut);
+}
+.pc-line {
+  border-bottom: 1px solid var(--ink);
+  height: 18px;
+}
+.pc-foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 8.5pt;
+  color: var(--mut);
+}
+.pc-foot p {
+  margin: 2px 0;
+}
+.pc-lab {
+  margin-top: 12px;
+  break-inside: avoid;
+}
+.pc-cut {
+  margin: 0 0 6px;
+  font-size: 8.5pt;
+  color: var(--mut);
+}
+.pc-label {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--ink);
+  border-radius: 6px;
+  max-width: 120mm;
+}
+.pc-label b.mono {
+  display: block;
+  font-size: 20pt;
+  letter-spacing: 0.02em;
+}
+.pc-label dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 0;
+  align-items: baseline;
+}
+.pc-label dd {
+  margin: 0;
+  font-weight: 500;
 }
 
 /* ---------- Share poster (1080 x 1350 picture for the farmer) ----------

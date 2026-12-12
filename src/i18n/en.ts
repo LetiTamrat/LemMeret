@@ -241,6 +241,34 @@ export const en = {
   posterLab: "Lab sample {code}",
   posterCutoff: "Lime below {cut}",
   posterLimeLabel: "Lime",
+
+  // Printed card and PDF
+  printTitle: "Soil advice card",
+  printRecordId: "Record {id}",
+  printFarmer: "Farmer",
+  printPhone: "Phone",
+  printDate: "Date",
+  printCounter: "Counter",
+  printResult: "Soil test result",
+  printReading: "pH reading",
+  printAdvice: "What to buy",
+  colProduct: "Product",
+  colAmount: "For this plot",
+  colRate: "Rate per hectare",
+  colCost: "Estimated cost",
+  colStock: "In stock",
+  yes: "Yes",
+  no: "No",
+  printHowTitle: "How to apply lime",
+  printPurchase: "Purchase record",
+  printTick: "Tick one for each product.",
+  printReason: "If lime was not fully bought, why?",
+  printSignature: "Clerk signature",
+  printLabTitle: "Laboratory sample label",
+  printLabCut: "Cut along the dashed line and stick this label on the sample bag.",
+  printEquation:
+    "Lime rate from the EIAR lime requirement equation (Holetta research), used only below pH {cut}.",
+  printBirr: "{n} birr",
 };
 
 export type StringKey = keyof typeof en;

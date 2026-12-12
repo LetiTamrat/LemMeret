@@ -221,4 +221,18 @@ export const om: Strings = {
   settingsGroupLime: "Seerota nooraa",
   settingsGroupCounter: "Iddoo gurgurtaa kana",
   traceEqLabel: "Barbaachisummaa nooraa, kuntaala heektaara tokkoof (EIAR, Holotaa)",
+
+  // Share poster
+  posterAcid: "Biyyoo asiidii",
+  posterOk: "pH gaarii, nooraa hin barbaachisu",
+  posterAlk: "Biyyoo alkaalaayinii",
+  posterQuintals: "kuntaala",
+  posterBagOne: "korojoo (kg 50)",
+  posterBagOther: "korojoo (kg 50)",
+  posterSample: "Hamma fakkeenyaa, ammaaf hin mirkanoofne",
+  posterAdvisor: "Gorsaa EIAR'tti ergi",
+  posterAgent: "Hojjetaa misoomaatti ergi",
+  posterLab: "Fakkeenya laaboraatorii {code}",
+  posterCutoff: "Nooraa {cut} gadi",
+  posterLimeLabel: "Nooraa",
 };

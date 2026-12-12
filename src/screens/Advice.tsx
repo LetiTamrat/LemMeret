@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, CheckCircle, Plus, WarningCircle } from "@phosphor-icons/react";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { productById, type ProductId } from "../data";
 import { missingPurchases, needsReason, type Bought, type SoilRecord } from "../engine";
 import { useI18n } from "../i18n";
@@ -35,7 +35,6 @@ export function Advice({
   const [err, setErr] = useState("");
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
-  const cardRef = useRef<HTMLElement>(null);
 
   if (!record) {
     return (
@@ -77,8 +76,8 @@ export function Advice({
   return (
     <>
       <ScreenTitle>{t("adviceFor", { farmer: record.farmer })}</ScreenTitle>
-      <AdviceCard r={record} cardRef={cardRef} />
-      <CardActions record={record} cardRef={cardRef} />
+      <AdviceCard r={record} />
+      <CardActions record={record} />
       <section className="buy" aria-labelledby="buy-h">
         <h3 id="buy-h">{t("whatBought")}</h3>
         {record.advice.items.map((it) => {

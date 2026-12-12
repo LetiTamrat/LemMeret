@@ -211,4 +211,18 @@ export const am: Strings = {
   settingsGroupLime: "የኖራ ደንቦች",
   settingsGroupCounter: "ይህ መሸጫ",
   traceEqLabel: "የኖራ ፍላጎት፣ ኩንታል በሄክታር (EIAR፣ ሆለታ)",
+
+  // Share poster
+  posterAcid: "አሲዳማ አፈር",
+  posterOk: "ጥሩ pH፣ ኖራ አያስፈልግም",
+  posterAlk: "አልካላይን አፈር",
+  posterQuintals: "ኩንታል",
+  posterBagOne: "ከረጢት (50 ኪ.ግ)",
+  posterBagOther: "ከረጢት (50 ኪ.ግ)",
+  posterSample: "ናሙና መጠኖች፣ ገና አልተረጋገጡም",
+  posterAdvisor: "ወደ EIAR አማካሪ ይላኩ",
+  posterAgent: "ወደ ልማት ሰራተኛው ይላኩ",
+  posterLab: "የላቦራቶሪ ናሙና {code}",
+  posterCutoff: "ኖራ ከ{cut} በታች",
+  posterLimeLabel: "ኖራ",
 };

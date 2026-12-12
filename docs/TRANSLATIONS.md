@@ -40,7 +40,7 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 
 ## Interface text (`src/i18n`)
 
-183 strings.
+195 strings.
 
 | Key | English | Amharic | OK | Afaan Oromo | OK |
 | --- | --- | --- | --- | --- | --- |
@@ -227,3 +227,15 @@ Do not edit it by hand. To fix a string, edit those files, then run `npm run doc
 | `settingsGroupLime` | Lime rules | የኖራ ደንቦች | [ ] | Seerota nooraa | [ ] |
 | `settingsGroupCounter` | This counter | ይህ መሸጫ | [ ] | Iddoo gurgurtaa kana | [ ] |
 | `traceEqLabel` | Lime requirement, quintals per hectare (EIAR, Holetta) | የኖራ ፍላጎት፣ ኩንታል በሄክታር (EIAR፣ ሆለታ) | [ ] | Barbaachisummaa nooraa, kuntaala heektaara tokkoof (EIAR, Holotaa) | [ ] |
+| `posterAcid` | Acidic soil | አሲዳማ አፈር | [ ] | Biyyoo asiidii | [ ] |
+| `posterOk` | Good pH, no lime | ጥሩ pH፣ ኖራ አያስፈልግም | [ ] | pH gaarii, nooraa hin barbaachisu | [ ] |
+| `posterAlk` | Alkaline soil | አልካላይን አፈር | [ ] | Biyyoo alkaalaayinii | [ ] |
+| `posterQuintals` | quintals | ኩንታል | [ ] | kuntaala | [ ] |
+| `posterBagOne` | bag of 50 kg | ከረጢት (50 ኪ.ግ) | [ ] | korojoo (kg 50) | [ ] |
+| `posterBagOther` | bags of 50 kg | ከረጢት (50 ኪ.ግ) | [ ] | korojoo (kg 50) | [ ] |
+| `posterSample` | Sample rates, not yet confirmed | ናሙና መጠኖች፣ ገና አልተረጋገጡም | [ ] | Hamma fakkeenyaa, ammaaf hin mirkanoofne | [ ] |
+| `posterAdvisor` | Refer to the EIAR advisor | ወደ EIAR አማካሪ ይላኩ | [ ] | Gorsaa EIAR'tti ergi | [ ] |
+| `posterAgent` | Refer to the development agent | ወደ ልማት ሰራተኛው ይላኩ | [ ] | Hojjetaa misoomaatti ergi | [ ] |
+| `posterLab` | Lab sample {code} | የላቦራቶሪ ናሙና {code} | [ ] | Fakkeenya laaboraatorii {code} | [ ] |
+| `posterCutoff` | Lime below {cut} | ኖራ ከ{cut} በታች | [ ] | Nooraa {cut} gadi | [ ] |
+| `posterLimeLabel` | Lime | ኖራ | [ ] | Nooraa | [ ] |

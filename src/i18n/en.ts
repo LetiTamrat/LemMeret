@@ -227,6 +227,20 @@ export const en = {
   settingsGroupLime: "Lime rules",
   settingsGroupCounter: "This counter",
   traceEqLabel: "Lime requirement, quintals per hectare (EIAR, Holetta)",
+
+  // Share poster
+  posterAcid: "Acidic soil",
+  posterOk: "Good pH, no lime",
+  posterAlk: "Alkaline soil",
+  posterQuintals: "quintals",
+  posterBagOne: "bag of 50 kg",
+  posterBagOther: "bags of 50 kg",
+  posterSample: "Sample rates, not yet confirmed",
+  posterAdvisor: "Refer to the EIAR advisor",
+  posterAgent: "Refer to the development agent",
+  posterLab: "Lab sample {code}",
+  posterCutoff: "Lime below {cut}",
+  posterLimeLabel: "Lime",
 };
 
 export type StringKey = keyof typeof en;

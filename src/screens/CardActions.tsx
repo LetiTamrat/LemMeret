@@ -1,21 +1,25 @@
 import { CheckCircle, ImageSquare, Printer, ShareNetwork } from "@phosphor-icons/react";
-import { useState, type RefObject } from "react";
+import { useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 import type { SoilRecord } from "../engine";
+import { SharePoster } from "../components/SharePoster";
 import { useI18n } from "../i18n";
 import { shareOrCopy, shareOrDownloadImage } from "../lib/browser";
+import { posterFontCSS } from "../lib/posterFonts";
 import { adviceText } from "../lib/shareText";
 
-/** Print, share as text (for SMS later) and share as a picture. Nothing leaves the phone unless the clerk shares it. */
-export function CardActions({
-  record,
-  cardRef,
-}: {
-  record: SoilRecord;
-  cardRef: RefObject<HTMLElement | null>;
-}) {
+const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+
+/**
+ * Print the full card, share it as text (for SMS later), or share a poster picture.
+ * Nothing leaves the phone unless the clerk shares it.
+ */
+export function CardActions({ record }: { record: SoilRecord }) {
   const { t, name } = useI18n();
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [poster, setPoster] = useState(false);
+  const posterRef = useRef<HTMLDivElement>(null);
 
   const shareText = async () => {
     setMsg("");
@@ -24,15 +28,20 @@ export function CardActions({
   };
 
   const shareImage = async () => {
-    const node = cardRef.current;
-    if (!node) return;
     setMsg("");
     setBusy(true);
-    node.classList.add("paper");
     try {
       // Loaded only when needed, to keep the app small.
-      const { toBlob } = await import("html-to-image");
-      const blob = await toBlob(node, { pixelRatio: 2, backgroundColor: "#fffdf8" });
+      const [{ toBlob }, fontEmbedCSS] = await Promise.all([
+        import("html-to-image"),
+        posterFontCSS(),
+      ]);
+      flushSync(() => setPoster(true));
+      await document.fonts.ready;
+      await nextFrame();
+      const node = posterRef.current;
+      if (!node) throw new Error("poster not rendered");
+      const blob = await toBlob(node, { width: 1080, height: 1350, pixelRatio: 1, fontEmbedCSS });
       if (!blob) throw new Error("no image");
       const safe = record.farmer.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 30);
       const r = await shareOrDownloadImage(blob, `lemmeret-${safe}.png`, t("cardTitle"));
@@ -40,7 +49,7 @@ export function CardActions({
     } catch {
       setMsg(t("shareFailed"));
     } finally {
-      node.classList.remove("paper");
+      setPoster(false);
       setBusy(false);
     }
   };
@@ -65,6 +74,13 @@ export function CardActions({
         {msg && <CheckCircle size={16} weight="fill" aria-hidden="true" className="ico" />}
         {msg}
       </p>
+      {poster &&
+        createPortal(
+          <div className="poster-stage" aria-hidden="true">
+            <SharePoster record={record} posterRef={posterRef} />
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
